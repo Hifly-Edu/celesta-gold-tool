@@ -1508,7 +1508,7 @@
             });
         });
 
-        // Plugin vẽ điểm giao hòa vốn & ghi chú trực tiếp trên từng đường ngang (chống đè chữ)
+        // Plugin vẽ điểm giao hòa vốn & ghi chú trực tiếp trên từng đường ngang (chống đè chữ cho 1–4 phương án)
         const breakevenDirectLabelPlugin = {
             id: 'breakevenDirectLabels',
             afterDatasetsDraw(chart) {
@@ -1519,23 +1519,36 @@
 
                 // Vẽ đường thẳng đứng mốc Cơ sở
                 const baseG = p.gBase * 100;
-                if (baseG >= 0 && baseG <= 15) {
-                    const xBase = xScale.getPixelForValue(baseG);
+                const xBasePx = (baseG >= 0 && baseG <= 15) ? xScale.getPixelForValue(baseG) : null;
+                if (xBasePx !== null) {
                     ctx.beginPath();
                     ctx.setLineDash([3, 3]);
                     ctx.strokeStyle = '#94A3B8';
                     ctx.lineWidth = 1.2;
-                    ctx.moveTo(xBase, yScale.top);
-                    ctx.lineTo(xBase, yScale.bottom);
+                    ctx.moveTo(xBasePx, yScale.top);
+                    ctx.lineTo(xBasePx, yScale.bottom);
                     ctx.stroke();
                     ctx.setLineDash([]);
                     ctx.fillStyle = '#64748B';
                     ctx.font = "600 9.5px 'Be Vietnam Pro', Arial";
                     ctx.textAlign = 'left';
-                    ctx.fillText(`Cơ sở ${fmtNum(baseG, 0)}%`, Math.min(xBase + 4, xScale.right - 56), yScale.bottom - 6);
+                    ctx.fillText(`Cơ sở ${fmtNum(baseG, 0)}%`, Math.min(xBasePx + 4, xScale.right - 56), yScale.bottom - 6);
                 }
 
-                // Chuẩn bị danh sách nhãn để chống chồng chéo khi 2 đường (như H và G) nằm sát nhau
+                // Hàm ước lượng tọa độ Y của đường cong Gold tại tọa độ X bất kỳ (pixel) để tránh đặt nhãn đè lên đường Gold
+                const goldMeta = chart.getDatasetMeta(0);
+                function goldYAtPixelX(px) {
+                    if (!goldMeta || !goldMeta.data || !goldMeta.data.length) return -9999;
+                    const pts = goldMeta.data;
+                    for (let i = 0; i < pts.length - 1; i++) {
+                        if (px >= pts[i].x && px <= pts[i + 1].x) {
+                            const t = (px - pts[i].x) / Math.max(1, pts[i + 1].x - pts[i].x);
+                            return pts[i].y + t * (pts[i + 1].y - pts[i].y);
+                        }
+                    }
+                    return px < pts[0].x ? pts[0].y : pts[pts.length - 1].y;
+                }
+
                 const items = compLines.map((r, idx) => {
                     const color = compColors[idx % compColors.length];
                     const code = r.label.split('.')[0];
@@ -1545,8 +1558,6 @@
                     return {
                         code,
                         color,
-                        beStr: fmtNum(beXVal, 2),
-                        navStr: fmtNum(r.base, 2),
                         yPx,
                         xInt,
                         text: `${code}: Hòa vốn ${fmtNum(beXVal, 2)}%/năm`
@@ -1556,11 +1567,19 @@
                 // Sắp xếp từ trên xuống dưới (yPx nhỏ -> lớn)
                 items.sort((a, b) => a.yPx - b.yPx);
 
-                const boxH = 18;
+                const boxH = 19;
+                const padX = 6;
+                const placedBoxes = []; // Lưu các hộp nhãn đã vẽ để tuyệt đối không đè lên nhau
                 ctx.font = "700 10px 'Be Vietnam Pro', 'Segoe UI', Arial";
 
-                items.forEach((it, idx) => {
-                    // 1. Chấm tròn tại điểm giao cắt với đường Gold
+                function overlapsAny(x1, y1, x2, y2, margin = 4) {
+                    return placedBoxes.some(b =>
+                        !(x2 + margin <= b.x1 || x1 - margin >= b.x2 || y2 + margin <= b.y1 || y1 - margin >= b.y2)
+                    );
+                }
+
+                items.forEach((it) => {
+                    // 1. Vẽ chấm tròn tại điểm giao cắt với đường Gold
                     if (it.xInt !== null) {
                         ctx.beginPath();
                         ctx.arc(it.xInt, it.yPx, 4.5, 0, Math.PI * 2);
@@ -1571,35 +1590,98 @@
                         ctx.stroke();
                     }
 
-                    // 2. Xác định vị trí nhãn đặt ngay trên/dưới đường ngang tương ứng
-                    // Nếu sát đường kế tiếp (chênh < 22px): đường trên đặt phía TRÊN đường, đường dưới đặt phía DƯỚI đường
-                    let placeAbove = true;
-                    if (idx > 0 && (it.yPx - items[idx - 1].yPx) < 22) {
-                        placeAbove = false;
-                    }
-                    let labelY = placeAbove ? (it.yPx - 12) : (it.yPx + 12);
-                    // Kẹp trong khung đồ thị
-                    labelY = Math.max(yScale.top + 11, Math.min(yScale.bottom - 11, labelY));
-
                     const tw = ctx.measureText(it.text).width;
-                    const padX = 6;
                     const boxW = tw + padX * 2;
+                    const leftX = xScale.left + 8;
+                    const rightX = xScale.right - boxW - 6;
+                    const midLeftX = Math.max(leftX, xScale.left + (xScale.right - xScale.left) * 0.22);
 
-                    // Đặt gần bên phải đường ngang (hoặc bên trái nếu điểm giao nằm quá sát phải)
-                    let boxX = xScale.right - boxW - 6;
-                    if (it.xInt !== null && Math.abs(it.xInt - (boxX + boxW / 2)) < boxW / 2 + 12) {
-                        boxX = xScale.left + 8;
+                    // Tạo danh sách ứng viên vị trí gắn trực tiếp trên/dưới đường ngang của chính phương án đó
+                    const candidates = [
+                        { x: leftX,    y: it.yPx - 12 },
+                        { x: rightX,   y: it.yPx - 12 },
+                        { x: leftX,    y: it.yPx + 12 },
+                        { x: rightX,   y: it.yPx + 12 },
+                        { x: midLeftX, y: it.yPx - 12 },
+                        { x: midLeftX, y: it.yPx + 12 },
+                        { x: leftX,    y: it.yPx - 28 },
+                        { x: rightX,   y: it.yPx + 28 },
+                        { x: leftX,    y: it.yPx + 28 },
+                        { x: rightX,   y: it.yPx - 28 }
+                    ];
+
+                    let best = null;
+                    let bestScore = Infinity;
+
+                    for (const cand of candidates) {
+                        const cy = Math.max(yScale.top + boxH / 2 + 2, Math.min(yScale.bottom - boxH / 2 - 2, cand.y));
+                        const x1 = cand.x;
+                        const x2 = cand.x + boxW;
+                        const y1 = cy - boxH / 2;
+                        const y2 = cy + boxH / 2;
+
+                        if (overlapsAny(x1, y1, x2, y2, 4)) continue;
+
+                        // Chấm điểm: ưu tiên nằm sát đường ngang nhất, không đè đường Gold và không đè chấm giao cắt
+                        let score = Math.abs(cy - it.yPx) * 2;
+                        if (it.xInt !== null && it.xInt >= x1 - 8 && it.xInt <= x2 + 8 && Math.abs(it.yPx - cy) < 16) {
+                            score += 60;
+                        }
+                        // Kiểm tra khoảng cách tới đường cong Gold tại 3 điểm (trái, giữa, phải của hộp nhãn)
+                        const sampleXs = [x1, (x1 + x2) / 2, x2];
+                        for (const sx of sampleXs) {
+                            const gy = goldYAtPixelX(sx);
+                            if (gy >= y1 - 4 && gy <= y2 + 4) {
+                                score += 45;
+                            }
+                        }
+                        if (xBasePx !== null && xBasePx >= x1 && xBasePx <= x2) {
+                            score += 8;
+                        }
+
+                        if (score < bestScore) {
+                            bestScore = score;
+                            best = { x1, y1, x2, y2, cy };
+                        }
                     }
 
-                    // Vẽ khung nhãn bo tròn nền trắng mờ để chữ nổi bật tuyệt đối trên đường kẻ
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+                    // Dự phòng nếu tất cả ứng viên đều bị trùng (trường hợp 4 đường quá sát nhau): đẩy dọc tìm chỗ trống
+                    if (!best) {
+                        let cy = Math.max(yScale.top + boxH / 2 + 2, it.yPx - 12);
+                        let x1 = rightX;
+                        for (let step = 0; step < 20; step++) {
+                            const tryY = Math.min(yScale.bottom - boxH / 2 - 2, yScale.top + boxH / 2 + 2 + step * (boxH + 3));
+                            if (!overlapsAny(x1, tryY - boxH / 2, x1 + boxW, tryY + boxH / 2, 3)) {
+                                cy = tryY;
+                                break;
+                            }
+                        }
+                        best = { x1, y1: cy - boxH / 2, x2: x1 + boxW, y2: cy + boxH / 2, cy };
+                    }
+
+                    placedBoxes.push({ x1: best.x1, y1: best.y1, x2: best.x2, y2: best.y2 });
+
+                    // Nếu nhãn bị dịch ra xa đường ngang (>18px), vẽ 1 nét nối mảnh màu tương ứng về đường ngang
+                    if (Math.abs(best.cy - it.yPx) > 18) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = it.color;
+                        ctx.lineWidth = 1;
+                        ctx.setLineDash([2, 2]);
+                        ctx.moveTo(best.x1 + boxW / 2, best.cy > it.yPx ? best.y1 : best.y2);
+                        ctx.lineTo(best.x1 + boxW / 2, it.yPx);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+
+                    // Vẽ hộp nhãn bo tròn nền trắng đục nổi bật trên đường kẻ
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
                     ctx.strokeStyle = it.color;
-                    ctx.lineWidth = 1.1;
+                    ctx.lineWidth = 1.2;
                     ctx.beginPath();
                     if (ctx.roundRect) {
-                        ctx.roundRect(boxX, labelY - boxH / 2, boxW, boxH, 4);
+                        ctx.roundRect(best.x1, best.y1, boxW, boxH, 4);
                     } else {
-                        ctx.rect(boxX, labelY - boxH / 2, boxW, boxH);
+                        ctx.rect(best.x1, best.y1, boxW, boxH);
                     }
                     ctx.fill();
                     ctx.stroke();
@@ -1607,7 +1689,7 @@
                     ctx.fillStyle = it.color;
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(it.text, boxX + padX, labelY + 0.5);
+                    ctx.fillText(it.text, best.x1 + padX, best.cy + 0.5);
                 });
 
                 ctx.restore();
