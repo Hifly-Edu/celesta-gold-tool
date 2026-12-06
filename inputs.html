@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celesta Gold — Thiết lập Giả định & Phân tích Đầu tư</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --navy: #1B365D;
+            --navy-dark: #122540;
+            --gold: #9A7336;
+            --gold-light: #C6A263;
+            --gold-soft: #FAF6EE;
+            --slate: #2C3E50;
+            --muted: #64748B;
+            --bg: #F6F7F9;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+            --danger: #B91C1C;
+            --success: #15803D;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--slate);
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 100%);
+            border-bottom: 3px solid var(--gold);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(18, 37, 64, 0.15);
+        }
+        .navbar-brand {
+            color: #FFFFFF;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-badge {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(154, 115, 54, 0.25);
+            color: #F3D9A4;
+            border: 1px solid rgba(243, 217, 164, 0.45);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF !important;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-home:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1180px;
+            margin: 26px auto 56px;
+            padding: 0 18px;
+        }
+
+        /* Principle & Disclaimer Boxes */
+        .principle-box {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--navy);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            color: var(--navy);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .disclaimer-box {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 24px;
+            font-size: 0.83rem;
+            color: #475569;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .page-title h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.75rem;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .page-title p {
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        /* Cards */
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .section-header {
+            background: #F8FAFC;
+            padding: 13px 20px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .section-header h2 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0;
+        }
+        .section-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gold);
+            background: var(--gold-soft);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid #E8D7B7;
+        }
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Responsive Grid */
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+        @media (max-width: 900px) {
+            .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* Form Elements */
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--slate);
+        }
+        .form-hint {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+        .form-control, .form-select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 0.94rem;
+            color: var(--navy);
+            font-weight: 600;
+            background: #FFFFFF;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(154, 115, 54, 0.15);
+        }
+        .capital-banner {
+            background: var(--gold-soft);
+            border: 1px solid #E2CCA4;
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .capital-banner .cap-label {
+            font-size: 0.88rem;
+            color: var(--slate);
+            font-weight: 600;
+        }
+        .capital-banner .cap-val {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        /* Quick Option Pills (nếu người dùng mở thẳng inputs.html hoặc muốn thêm/bớt nhanh) */
+        .pill-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .opt-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--slate);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s;
+        }
+        .opt-pill.active {
+            background: var(--navy);
+            color: #FFFFFF;
+            border-color: var(--navy);
+        }
+        .opt-pill input { display: none; }
+
+        /* Buttons */
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 24px 0 12px;
+        }
+        .btn-primary-gold {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            color: #FFFFFF;
+            border: 2px solid var(--gold);
+            padding: 13px 34px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(27, 54, 93, 0.22);
+            transition: all 0.2s;
+        }
+        .btn-primary-gold:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+        .btn-action {
+            background: #FFFFFF;
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+            padding: 9px 18px;
+            border-radius: 7px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-action:hover {
+            background: var(--navy);
+            color: #FFFFFF;
+        }
+        .btn-action.gold {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .btn-action.gold:hover {
+            background: var(--gold);
+            color: #FFFFFF;
+        }
+
+        /* Output Section */
+        .output-section {
+            display: none;
+            margin-top: 32px;
+        }
+        .output-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 14px 18px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+        .kpi-card {
+            border-radius: 10px;
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--gold);
+        }
+        .kpi-card.navy {
+            background: var(--navy);
+            color: #FFFFFF;
+        }
+        .kpi-card.cream {
+            background: var(--gold-soft);
+            color: var(--navy);
+        }
+        .kpi-card.ice {
+            background: #EEF3F8;
+            color: var(--navy);
+        }
+        .kpi-lbl {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            opacity: 0.88;
+            margin-bottom: 4px;
+        }
+        .kpi-card.navy .kpi-lbl { color: #E8C784; }
+        .kpi-num {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .kpi-sub {
+            font-size: 0.82rem;
+            opacity: 0.92;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        th {
+            background: var(--navy);
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 10px 10px;
+            text-align: center;
+            border: 1px solid #2A4A78;
+        }
+        th:first-child, td:first-child { text-align: left; }
+        td {
+            padding: 9px 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            vertical-align: middle;
+        }
+        tr:nth-child(even) td { background: #F8FAFC; }
+        tr.row-highlight td { background: #FFF9EB; font-weight: 700; }
+        .val-pos { color: var(--success); font-weight: 700; }
+        .val-neg { color: var(--danger); font-weight: 700; }
+        .table-footnote {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            font-style: italic;
+            color: #475569;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 860px) {
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+        .chart-box {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .chart-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .chart-canvas-wrap {
+            position: relative;
+            height: 310px;
+        }
+
+        /* Script Steps */
+        .script-step {
+            border-left: 4px solid var(--navy);
+            background: #F8FAFC;
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 12px;
+        }
+        .script-step h4 {
+            font-size: 0.94rem;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .script-step p {
+            font-size: 0.88rem;
+            color: var(--slate);
+            white-space: pre-line;
+        }
+
+        /* Print 1-page A4 */
+        .print-only-header { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 9mm; }
+            body { background: #FFFFFF; font-size: 11px; }
+            .no-print, .navbar, #inputsForm, .page-title, .output-toolbar, #scriptCard { display: none !important; }
+            .container { margin: 0; padding: 0; max-width: 100%; }
+            .output-section { display: block !important; margin-top: 0; }
+            .print-only-header { display: block !important; margin-bottom: 8px; }
+            .print-only-header .sub { font-size: 9px; font-weight: 700; color: var(--gold); letter-spacing: 0.6px; }
+            .print-only-header h1 { font-family: Georgia, serif; font-size: 16px; color: var(--navy); margin: 2px 0 4px; }
+            .principle-box { padding: 6px 10px; font-size: 9px; margin-bottom: 8px; }
+            .kpi-grid { gap: 8px; margin-bottom: 8px; }
+            .kpi-card { padding: 8px 10px; }
+            .kpi-num { font-size: 15px; }
+            .kpi-sub { font-size: 9px; }
+            .section-card { margin-bottom: 8px; box-shadow: none; break-inside: avoid; }
+            .section-header { padding: 6px 10px; }
+            .section-header h2 { font-size: 11px; }
+            .card-body { padding: 8px 10px; }
+            table { font-size: 9.5px; }
+            th, td { padding: 4px 6px; }
+            .table-footnote { font-size: 8.5px; margin-top: 4px; }
+            .charts-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+            .chart-box { padding: 6px 8px; }
+            .chart-canvas-wrap { height: 190px; }
+            .disclaimer-box { padding: 5px 8px; font-size: 8.5px; margin: 4px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="index.html">
+        CELESTA GOLD <span class="brand-badge">Investment Analyzer</span>
+    </a>
+    <a href="index.html" class="btn-home">&larr; Về màn hình chính (Home)</a>
+</nav>
+
+<div class="container">
+    <div class="principle-box">
+        <strong>Nguyên tắc so sánh công bằng:</strong> "Cùng 1 số tiền đầu tư như vào Gold sẽ đầu tư vào phương án khác. Mô hình sẽ tính toán Tài sản ròng tại mốc bán dự kiến, cùng một số vốn cho mọi phương án. Gửi tiết kiệm và chứng khoán hoặc dự án BĐS khác chỉ nhận đúng các khoản đóng cho Gold, vào đúng ngày đóng; phần chưa đến hạn được gửi tiết kiệm ở mọi phương án."
+    </div>
+
+    <div class="disclaimer-box no-print">
+        <strong>Lưu ý tuân thủ:</strong> Đây là phép tính dựa trên giả định để tham khảo, không phải dự báo hay cam kết lợi nhuận; chưa bao gồm phí bảo trì (2%), phí quản lý vận hành, phí trả nợ trước hạn và ưu đãi booking sớm 2%.
+    </div>
+
+    <div class="page-title">
+        <h1>Thiết lập Giả định Đầu vào</h1>
+        <p>Kiểm tra và điều chỉnh thông số cho cả 3 kịch bản (Cơ sở – Biên cao – Bất lợi) trước khi chạy báo cáo</p>
+    </div>
+
+    <form id="inputsForm">
+        <!-- 1. Thông tin Khách hàng & Sản phẩm Celesta Gold -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>1. Thông tin Khách hàng & Sản phẩm Celesta Gold</h2>
+                <span class="section-tag">Bước 1 · Thông số gốc</span>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-4">
+                    <div class="field-group">
+                        <label class="form-label" for="tenKhachHang">Tên khách hàng (tùy chọn)</label>
+                        <input type="text" class="form-control" id="tenKhachHang" placeholder="VD: Anh Minh">
+                        <span class="form-hint">Tự động điền vào báo cáo & kịch bản</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="layoutSelect">Chọn nhanh Layout chuẩn</label>
+                        <select class="form-select" id="layoutSelect">
+                            <option value="80" selected>2PN Chuẩn — 80,0 m² (Mặc định)</option>
+                            <option value="51.9">1PN — 51,9 m² (1BR-1)</option>
+                            <option value="66.2">1PN Lớn — 66,2 m² (1BR-2)</option>
+                            <option value="78.2">2PN Nhỏ — 78,2 m² (2BS-1D)</option>
+                            <option value="85.3">2PN Lớn — 85,3 m² (2BL-2aM)</option>
+                            <option value="110.2">3PN — 110,2 m² (3BR-1)</option>
+                            <option value="115.7">3PN Lớn — 115,7 m² (3BR-2)</option>
+                            <option value="147.3">4PN — 147,3 m² (4BR-1a/1b)</option>
+                        </select>
+                        <span class="form-hint">8 layout chính thức Celesta Gold</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="dienTich">Diện tích căn hộ (m²)</label>
+                        <input type="number" step="0.1" class="form-control" id="dienTich" value="80" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="giaNiemYet">Đơn giá Celesta Gold (tr/m²)</label>
+                        <input type="number" step="0.5" class="form-control" id="giaNiemYet" value="98" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="lichChuanType">Tiến độ Gold Lịch Chuẩn</label>
+                        <select class="form-select" id="lichChuanType">
+                            <option value="30" selected>Đóng 30% trước bàn giao (Excel v8)</option>
+                            <option value="50">Đóng 50% trước bàn giao (5 đợt × 10%)</option>
+                        </select>
+                        <span class="form-hint">Bàn giao dự kiến T12/2027 (tháng 12)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="thangBan">Tháng bán dự kiến (từ T12/2026)</label>
+                        <input type="number" min="24" max="96" class="form-control" id="thangBan" value="48" required>
+                        <span class="form-hint">48 tháng = T12/2030 (4 năm)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="chiPhiBan">Chi phí bán BĐS (%)</label>
+                        <input type="number" step="0.1" class="form-control" id="chiPhiBan" value="2.0" required>
+                        <span class="form-hint">Mặc định 2% (có thể sửa 3%)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="thueChoThue">Thuế cho thuê (% doanh thu)</label>
+                        <input type="number" step="0.5" class="form-control" id="thueChoThue" value="0" required>
+                        <span class="form-hint">0% nếu doanh thu &lt; 1 tỷ/năm</span>
+                    </div>
+                </div>
+
+                <div class="capital-banner">
+                    <span class="cap-label">Tổng vốn đầu tư cơ sở (100% giá trị căn hộ dùng để so sánh công bằng mọi phương án):</span>
+                    <span class="cap-val" id="totalCapitalDisplay">7,84 tỷ đồng (7.840 triệu)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Khai thác Cho thuê Celesta Gold -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>2. Giả định Khai thác Cho thuê Celesta Gold</h2>
+                <span class="section-tag">Chiếm ~0,7 – 1,0 tỷ trong Tài sản ròng</span>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-3">
+                    <div class="field-group">
+                        <label class="form-label" for="thueCoSo">Tiền thuê khởi điểm — Cơ sở (tr/tháng)</label>
+                        <input type="number" step="0.5" class="form-control" id="thueCoSo" value="28" required>
+                        <span class="form-hint">Mặc định 28 tr/tháng (căn 2PN 80 m²)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="thueBatLoi">Tiền thuê khởi điểm — Bất lợi (tr/tháng)</label>
+                        <input type="number" step="0.5" class="form-control" id="thueBatLoi" value="24" required>
+                        <span class="form-hint">Tham chiếu thận trọng 24 tr/tháng</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="thangBatDauThue">Tháng bắt đầu cho thuê (từ T12/2026)</label>
+                        <input type="number" min="12" max="48" class="form-control" id="thangBatDauThue" value="15" required>
+                        <span class="form-hint">Tháng 15 = T03/2028 (sau nhận nhà 3 tháng)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tangThueCoSo">Tăng giá thuê/năm — Cơ sở (%)</label>
+                        <input type="number" step="0.5" class="form-control" id="tangThueCoSo" value="10" required>
+                        <span class="form-hint">Excel v8: 10%/năm (thận trọng: 3–5%)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tangThueBatLoi">Tăng giá thuê/năm — Bất lợi (%)</label>
+                        <input type="number" step="0.5" class="form-control" id="tangThueBatLoi" value="5" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tyLeTrongBatLoi">Tỷ lệ trống phòng — Bất lợi (%)</label>
+                        <input type="number" step="1" class="form-control" id="tyLeTrongBatLoi" value="15" required>
+                        <span class="form-hint">Cơ sở: 0% | Bất lợi: 15% (~1,8 tháng/năm)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Giả định 3 Kịch bản: Cơ sở – Biên cao – Bất lợi -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>3. Giả định 3 Kịch bản Tăng giá Gold & Lãi suất Tiết kiệm</h2>
+                <span class="section-tag">Cơ sở · Biên cao · Bất lợi</span>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-4" style="margin-bottom: 16px;">
+                    <div class="field-group">
+                        <label class="form-label" for="tangGiaGoldCoSo">Tăng giá Gold — Cơ sở (%/năm)</label>
+                        <input type="number" step="0.5" class="form-control" id="tangGiaGoldCoSo" value="11" required>
+                        <span class="form-hint">Trung bình 10 năm TP.HCM (CBRE)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tangGiaGoldBienCao">Tăng giá Gold — Biên cao (%/năm)</label>
+                        <input type="number" step="0.5" class="form-control" id="tangGiaGoldBienCao" value="15" required>
+                        <span class="form-hint">Mức trần khi hạ tầng bứt phá</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tangGiaGoldBL1">Bất lợi 2027–2028 (%/năm)</label>
+                        <input type="number" step="0.5" class="form-control" id="tangGiaGoldBL1" value="0" required>
+                        <span class="form-hint">Đi ngang 2 năm đầu</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="tangGiaGoldBL2">Bất lợi từ 2029 (%/năm)</label>
+                        <input type="number" step="0.5" class="form-control" id="tangGiaGoldBL2" value="4" required>
+                        <span class="form-hint">Tăng chậm 4%/năm sau bàn giao</span>
+                    </div>
+                </div>
+                <div class="grid grid-3">
+                    <div class="field-group">
+                        <label class="form-label" for="lsTK2027">Lãi gửi TK 2027 — Cơ sở / Bất lợi (%)</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" step="0.1" class="form-control" id="lsTK2027" value="8.0" title="Cơ sở">
+                            <input type="number" step="0.1" class="form-control" id="lsTK2027BL" value="9.0" title="Bất lợi">
+                        </div>
+                        <span class="form-hint">Trái: Cơ sở (8%) | Phải: Bất lợi (9%)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="lsTK2028">Lãi gửi TK 2028–2029 — CS / BL (%)</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" step="0.1" class="form-control" id="lsTK2028" value="7.0" title="Cơ sở">
+                            <input type="number" step="0.1" class="form-control" id="lsTK2028BL" value="7.75" title="Bất lợi">
+                        </div>
+                        <span class="form-hint">Trái: Cơ sở (7%) | Phải: Bất lợi (7,75%)</span>
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label" for="lsTK2030">Lãi gửi TK từ 2030 — CS / BL (%)</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" step="0.1" class="form-control" id="lsTK2030" value="6.0" title="Cơ sở">
+                            <input type="number" step="0.1" class="form-control" id="lsTK2030BL" value="7.0" title="Bất lợi">
+                        </div>
+                        <span class="form-hint">Trái: Cơ sở (6%) | Phải: Bất lợi (7%)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Phương án đang so sánh (Cho phép bật/tắt nhanh ngay tại trang này) -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>4. Phương án So sánh với Gold Lịch Chuẩn</h2>
+                <span class="section-tag">Gợi ý chọn 1–2 phương án để báo cáo gọn đẹp</span>
+            </div>
+            <div class="card-body">
+                <div class="pill-wrap" id="optionPills"></div>
+            </div>
+        </div>
+
+        <!-- Khối giả định động cho từng phương án đã chọn -->
+        <div id="dynamicInputs"></div>
+
+        <div class="btn-row">
+            <button type="submit" class="btn-primary-gold">Chạy Phân tích & Xuất Báo cáo 1 Trang</button>
+        </div>
+    </form>
+
+    <!-- PHẦN KẾT QUẢ PHÂN TÍCH -->
+    <div id="outputSection" class="output-section">
+        <!-- Header chỉ hiển thị khi in PDF 1 trang A4 -->
+        <div class="print-only-header">
+            <div class="sub">PHÂN TÍCH SO SÁNH HIỆU QUẢ ĐẦU TƯ · CELESTA GOLD (KEPPEL – PHÚ LONG – NOMURA)</div>
+            <h1 id="printReportTitle">Cùng 7,84 tỷ, 4 năm sau: Celesta Gold đứng ở đâu?</h1>
+        </div>
+
+        <div class="output-toolbar no-print">
+            <div>
+                <strong style="color:var(--navy); font-size:1.05rem;" id="screenReportTitle">Kết quả So sánh Đầu tư Celesta Gold</strong>
+                <div style="font-size:0.82rem; color:var(--muted);">Báo cáo đã tự động tính dòng tiền hàng tháng & Điểm hòa vốn chính xác</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-action" onclick="window.print()">In / Xuất PDF 1 Trang A4</button>
+                <button type="button" class="btn-action gold" onclick="exportToExcel()">Tải Excel (.xlsx)</button>
+                <button type="button" class="btn-action" onclick="copySalesScript()">Copy Kịch bản 6 Bước</button>
+            </div>
+        </div>
+
+        <!-- 3 Thẻ KPI Highlight -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- Bảng So sánh 3 Kịch bản -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2 id="tableTitle">1. Bảng So sánh Tài sản ròng tại mốc bán (tỷ đồng)</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phương án đầu tư</th>
+                                <th>Cơ sở<br><span style="font-weight:400; font-size:0.78rem;" id="thBaseSub"></span></th>
+                                <th>Biên cao<br><span style="font-weight:400; font-size:0.78rem;" id="thUpSub"></span></th>
+                                <th>Bất lợi<br><span style="font-weight:400; font-size:0.78rem;" id="thDownSub"></span></th>
+                                <th>Chênh lệch Cơ sở<br>vs. Gold Chuẩn</th>
+                                <th>Điểm hòa vốn Gold<br>(%/năm)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonTableBody"></tbody>
+                    </table>
+                </div>
+                <p class="table-footnote" id="roiFootnote"></p>
+            </div>
+        </div>
+
+        <!-- Cặp 2 Biểu đồ Tổng kết -->
+        <div class="charts-grid">
+            <div class="chart-box">
+                <div class="chart-title" id="chart1Title">Tài sản ròng tại mốc bán (tỷ đồng)</div>
+                <div class="chart-canvas-wrap"><canvas id="profitChart"></canvas></div>
+            </div>
+            <div class="chart-box">
+                <div class="chart-title">Điểm hòa vốn theo tốc độ tăng giá BĐS (%/năm)</div>
+                <div class="chart-canvas-wrap"><canvas id="breakevenChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Nhận định cốt lõi (hiển thị cả trên bản in 1 trang A4) -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2>2. Điểm cốt lõi cần lưu ý khi ra quyết định</h2>
+            </div>
+            <div class="card-body" id="keyInsightsBody" style="font-size:0.9rem;"></div>
+        </div>
+
+        <!-- Miễn trừ trách nhiệm cuối trang in -->
+        <div class="disclaimer-box" id="printDisclaimer">
+            <strong>Lưu ý tuân thủ:</strong> Đây là phép tính dựa trên giả định để tham khảo, không phải dự báo hay cam kết lợi nhuận; chưa bao gồm phí bảo trì (2%), phí quản lý vận hành, phí trả nợ trước hạn và ưu đãi booking sớm 2%.
+        </div>
+
+        <!-- Kịch bản Trình bày 6 Bước (Chỉ hiện trên màn hình cho đại lý, tự ẩn khi in tờ 1 trang cho khách) -->
+        <div class="section-card no-print" id="scriptCard" style="margin-top:24px;">
+            <div class="section-header">
+                <h2>3. Kịch bản Trình bày 6 Bước cho Chuyên viên Tư vấn</h2>
+                <button type="button" class="btn-action gold" style="padding:5px 12px; font-size:0.8rem;" onclick="copySalesScript()">Copy toàn bộ lời thoại</button>
+            </div>
+            <div class="card-body" id="salesScriptBody"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ALL_OPTIONS = [
+        { id: 'gui_tiet_kiem', label: 'TK. Gửi tiết kiệm 100%' },
+        { id: 'gold_nhanh',    label: 'B. Gold Lịch Nhanh (hoàn 7%)' },
+        { id: 'cho_2_nam',     label: 'C. Chờ 2 năm mua Gold' },
+        { id: 'chung_khoan',   label: 'E. Chứng khoán theo lịch đóng' },
+        { id: 'khu_nam',       label: 'F. BĐS Khu Nam – PMH (132,3 tr/m²)' },
+        { id: 'khu_dong',      label: 'G. BĐS Khu Đông (150 tr/m²)' },
+        { id: 'pmh_co_san',    label: 'H. PMH thứ cấp có sẵn (180 tr/m²)' },
+        { id: 'gold_htls',     label: 'I. Gold HTLS 3 năm (giá +5%)' },
+        { id: 'gold_sau_htls', label: 'I2. Đánh giá sau HTLS (tháng 37+)' }
+    ];
+
+    const optionInputsHtml = {
+        'gui_tiet_kiem': `
+            <div class="section-card" data-opt-card="gui_tiet_kiem">
+                <div class="section-header"><h2>Giả định riêng: TK. Gửi tiết kiệm 100%</h2><span class="section-tag">Đang dùng biểu lãi suất Mục 3</span></div>
+                <div class="card-body"><p style="font-size:0.86rem; color:var(--muted);">Gửi tiết kiệm nhận đúng các khoản đóng của Gold vào đúng ngày đóng; phần chưa đến hạn cũng sinh lãi kép theo biểu lãi suất tại Mục 3 (tăng giá tài sản gốc: 0%/năm ở cả 3 kịch bản).</p></div>
+            </div>`,
+        'gold_nhanh': `
+            <div class="section-card" data-opt-card="gold_nhanh">
+                <div class="section-header"><h2>Giả định riêng: B. Gold Lịch Nhanh (Hoàn tiền 7%)</h2></div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="field-group">
+                            <label class="form-label">Tỷ lệ hoàn tiền trên 100% giá bán (%)</label>
+                            <input type="number" step="0.5" class="form-control" id="tyLeHoanTien" value="7">
+                            <span class="form-hint">Đóng 50% trong 2 tháng đầu, nhận hoàn theo từng lần đóng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+        'cho_2_nam': `
+            <div class="section-card" data-opt-card="cho_2_nam">
+                <div class="section-header"><h2>Giả định riêng: C. Chờ 2 năm gửi tiết kiệm rồi mua Gold</h2></div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="field-group">
+                            <label class="form-label">Tháng mua lại Gold (từ T12/2026)</label>
+                            <input type="number" class="form-control" id="thangMuaCho" value="24">
+                            <span class="form-hint">Tháng 24 = Đầu năm 2029 (mua ở mặt bằng giá lúc đó)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+        'chung_khoan': `
+            <div class="section-card" data-opt-card="chung_khoan">
+                <div class="section-header"><h2>Giả định riêng: E. Đầu tư Chứng khoán theo lịch đóng</h2></div>
+                <div class="card-body">
+                    <div class="grid grid-4">
+                        <div class="field-group">
+                            <label class="form-label">Lợi suất — Cơ sở (%/năm)</label>
+                            <input type="number" step="0.5" class="form-control" id="ckCoSo" value="10">
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Lợi suất — Biên cao (%/năm)</label>
+                            <input type="number" step="0.5" class="form-control" id="ckBienCao" value="15">
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Bất lợi Năm 1 (%)</label>
+                            <input type="number" step="1" class="form-control" id="ckBatLoiY1" value="-20">
+                            <span class="form-hint">Năm 2: 0%, Năm 3–4: 4%</span>
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Tổng phí mua + thuế/phí bán (%)</label>
+                            <input type="number" step="0.05" class="form-control" id="phiCK" value="0.40">
+                            <span class="form-hint">Mua 0,15% + Bán 0,25%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+        'khu_nam': `
+            <div class="section-card" data-opt-card="khu_nam">
+                <div class="section-header"><h2>Giả định riêng: F. BĐS Khu Nam – PMH (Sơ cấp giả định)</h2></div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="field-group">
+                            <label class="form-label">Đơn giá Khu Nam (tr/m²)</label>
+                            <input type="number" step="0.5" class="form-control" id="giaKhuNam" value="132.3">
+                            <span class="form-hint">Cao hơn Gold +35%</span>
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Tiền thuê Cơ sở (tr/m²/tháng)</label>
+                            <input type="number" step="0.05" class="form-control" id="thueKhuNam" value="0.30">
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Chênh tăng giá vs. Gold (điểm %/năm)</label>
+                            <input type="number" step="0.5" class="form-control" id="chenhKhuNam" value="0">
+                            <span class="form-hint">0 = tăng giá bằng Gold</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+        'khu_dong': `
+            <div class="section-card" data-opt-card="khu_dong">
+                <div class="section-header"><h2>Giả định riêng: G. BĐS Khu Đông (Tham chiếu Masteri Cosmo Central)</h2></div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="field-group">
+                            <label class="form-label">Đơn giá Khu Đông (tr/m²)</label>
+                            <input type="number" step="1" class="form-control" id="giaKhuDong" value="150">
+                            <span class="form-hint">CBRE Q2/2026: ~150 tr/m²</span>
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Tiền thuê Cơ sở (tr/m²/tháng)</label>
+                            <input type="number" step="0.05" class="form-control" id="thueKhuDong" value="0.40">
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Chênh tăng giá vs. Gold (điểm %/năm)</label>
+                            <input type="number" step="0.5" class="form-control" id="chenhKhuDong" value="-4">
+                            <span class="form-hint">Cơ sở/Biên cao: −4 điểm % | Bất lợi: −2 điểm %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+        'pmh_co_san': `
+            <div class="section-card" data-opt-card="pmh_co_san">
+                <div class="section-header"><h2>Giả định riêng: H. PMH Thứ cấp có sẵn (Nhận nhà & cho thuê ngay)</h2></div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="field-group">
+                            <label class="form-label">Đơn giá PMH có sẵn (tr/m²)</label>
+                            <input type="number" step="1" class="form-control" id="giaPMH" value="180">
+                            <span class="form-hint">Thanh toán 100% ngay tại m=0</span>
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Tiền thuê Cơ sở (tr/m²/tháng)</label>
+                            <input type="number" step="0.05" class="form-control" id="thuePMH" value="0.30">
+                            <span class="form-hint">Cho thuê ngay từ tháng thứ 2</span>
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Chênh tăng giá vs. Gold (điểm %/năm)</label>
+                            <input type="number" step="0.5" class="form-control" id="chenhPMH" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+        'gold_htls': `
+            <div class="section-card" data-opt-card="gold_htls">
+                <div class="section-header"><h2>Giả định riêng: I. Gold Hỗ trợ Lãi suất 3 năm (Vay 75%)</h2></div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="field-group">
+                            <label class="form-label">Giá bán cao hơn niêm yết (%)</label>
+                            <input type="number" step="0.5" class="form-control" id="giaCaoHonHTLS" value="5">
+                            <span class="form-hint">Không tính phần +5% vào giá bán lại</span>
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Trần lãi khách trả tháng 25–36 (%/năm)</label>
+                            <input type="number" step="0.5" class="form-control" id="tranLaiHTLS" value="6">
+                            <span class="form-hint">Tháng 0–24: CĐT hỗ trợ 100% lãi</span>
+                        </div>
+                        <div class="field-group">
+                            <label class="form-label">Biên độ lãi vay từ tháng 37 (+điểm %)</label>
+                            <input type="number" step="0.5" class="form-control" id="bienDoVayHTLS" value="4">
+                            <span class="form-hint">Lãi vay = Lãi gửi năm đó + biên độ (vay 20 năm)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
+        'gold_sau_htls': `
+            <div class="section-card" data-opt-card="gold_sau_htls">
+                <div class="section-header"><h2>Giả định riêng: Đánh giá dòng tiền sau HTLS (Từ tháng 37)</h2></div>
+                <div class="card-body">
+                    <p style="font-size:0.86rem; color:var(--muted);">Mô hình tính gộp nghĩa vụ trả gốc đều (kỳ hạn 20 năm) + lãi thả nổi từ tháng 37 (T01/2030) cho đến tháng bán.</p>
+                </div>
+            </div>`
+    };
+
+    let selectedOptions = [];
+    let chart1Instance = null;
+    let chart2Instance = null;
+    let lastReportData = null;
+
+    function fmtNum(v, d = 2) {
+        return Number(v).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function updateCapitalDisplay() {
+        const dt = parseFloat(document.getElementById('dienTich').value) || 80;
+        const gia = parseFloat(document.getElementById('giaNiemYet').value) || 98;
+        const capMil = dt * gia;
+        const capBil = capMil / 1000;
+        document.getElementById('totalCapitalDisplay').textContent = `${fmtNum(capBil, 2)} tỷ đồng (${Math.round(capMil).toLocaleString('vi-VN')} triệu)`;
+    }
+
+    function renderOptionPillsAndCards() {
+        const pillsWrap = document.getElementById('optionPills');
+        const dynWrap = document.getElementById('dynamicInputs');
+        pillsWrap.innerHTML = '';
+        dynWrap.innerHTML = '';
+
+        ALL_OPTIONS.forEach(opt => {
+            const isSel = selectedOptions.includes(opt.id);
+            const lbl = document.createElement('label');
+            lbl.className = 'opt-pill' + (isSel ? ' active' : '');
+            lbl.innerHTML = `<input type="checkbox" ${isSel ? 'checked' : ''} value="${opt.id}">${opt.label}`;
+            lbl.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (selectedOptions.includes(opt.id)) {
+                    selectedOptions = selectedOptions.filter(x => x !== opt.id);
+                } else {
+                    selectedOptions.push(opt.id);
+                }
+                localStorage.setItem('selectedOptions', JSON.stringify(selectedOptions));
+                renderOptionPillsAndCards();
+            });
+            pillsWrap.appendChild(lbl);
+
+            if (isSel && optionInputsHtml[opt.id]) {
+                dynWrap.insertAdjacentHTML('beforeend', optionInputsHtml[opt.id]);
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            selectedOptions = JSON.parse(localStorage.getItem('selectedOptions') || '[]');
+        } catch { selectedOptions = []; }
+        if (!Array.isArray(selectedOptions) || selectedOptions.length === 0) {
+            selectedOptions = ['gui_tiet_kiem']; // Mặc định có sẵn Gửi tiết kiệm nếu mở trực tiếp inputs.html
+        }
+
+        document.getElementById('layoutSelect').addEventListener('change', (e) => {
+            document.getElementById('dienTich').value = e.target.value;
+            updateCapitalDisplay();
+        });
+        document.getElementById('dienTich').addEventListener('input', updateCapitalDisplay);
+        document.getElementById('giaNiemYet').addEventListener('input', updateCapitalDisplay);
+        updateCapitalDisplay();
+        renderOptionPillsAndCards();
+
+        document.getElementById('inputsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            runFullAnalysis();
+        });
+    });
+
+    // =========================================================================
+    // ĐỘNG CƠ TÍNH DÒNG TIỀN HÀNG THÁNG CHUẨN EXCEL V8
+    // =========================================================================
+    function readParams() {
+        const dt = parseFloat(document.getElementById('dienTich').value) || 80;
+        const gia = parseFloat(document.getElementById('giaNiemYet').value) || 98;
+        return {
+            khachHang: (document.getElementById('tenKhachHang').value || '').trim(),
+            dt,
+            gia,
+            capMil: dt * gia,
+            lichType: document.getElementById('lichChuanType').value,
+            sellM: parseInt(document.getElementById('thangBan').value, 10) || 48,
+            sellCost: (parseFloat(document.getElementById('chiPhiBan').value) || 2) / 100,
+            rentTax: (parseFloat(document.getElementById('thueChoThue').value) || 0) / 100,
+            rentBase: parseFloat(document.getElementById('thueCoSo').value) || 28,
+            rentDown: parseFloat(document.getElementById('thueBatLoi').value) || 24,
+            rentStartM: parseInt(document.getElementById('thangBatDauThue').value, 10) || 15,
+            rentGrowBase: (parseFloat(document.getElementById('tangThueCoSo').value) || 10) / 100,
+            rentGrowDown: (parseFloat(document.getElementById('tangThueBatLoi').value) || 5) / 100,
+            vacDown: (parseFloat(document.getElementById('tyLeTrongBatLoi').value) || 15) / 100,
+            gBase: (parseFloat(document.getElementById('tangGiaGoldCoSo').value) || 11) / 100,
+            gUp: (parseFloat(document.getElementById('tangGiaGoldBienCao').value) || 15) / 100,
+            gDown1: (parseFloat(document.getElementById('tangGiaGoldBL1').value) || 0) / 100,
+            gDown2: (parseFloat(document.getElementById('tangGiaGoldBL2').value) || 4) / 100,
+            r27Base: (parseFloat(document.getElementById('lsTK2027').value) || 8) / 100,
+            r27Down: (parseFloat(document.getElementById('lsTK2027BL').value) || 9) / 100,
+            r28Base: (parseFloat(document.getElementById('lsTK2028').value) || 7) / 100,
+            r28Down: (parseFloat(document.getElementById('lsTK2028BL').value) || 7.75) / 100,
+            r30Base: (parseFloat(document.getElementById('lsTK2030').value) || 6) / 100,
+            r30Down: (parseFloat(document.getElementById('lsTK2030BL').value) || 7) / 100,
+            // Option specific
+            hoanNhanh: (parseFloat(document.getElementById('tyLeHoanTien')?.value) || 7) / 100,
+            thangMuaCho: parseInt(document.getElementById('thangMuaCho')?.value, 10) || 24,
+            ckBase: (parseFloat(document.getElementById('ckCoSo')?.value) || 10) / 100,
+            ckUp: (parseFloat(document.getElementById('ckBienCao')?.value) || 15) / 100,
+            ckDownY1: (parseFloat(document.getElementById('ckBatLoiY1')?.value) || -20) / 100,
+            phiCK: (parseFloat(document.getElementById('phiCK')?.value) || 0.4) / 100,
+            giaNam: parseFloat(document.getElementById('giaKhuNam')?.value) || 132.3,
+            thueNam: parseFloat(document.getElementById('thueKhuNam')?.value) || 0.30,
+            chenhNam: (parseFloat(document.getElementById('chenhKhuNam')?.value) || 0) / 100,
+            giaDong: parseFloat(document.getElementById('giaKhuDong')?.value) || 150,
+            thueDong: parseFloat(document.getElementById('thueKhuDong')?.value) || 0.40,
+            chenhDong: (parseFloat(document.getElementById('chenhKhuDong')?.value) || -4) / 100,
+            giaPMH: parseFloat(document.getElementById('giaPMH')?.value) || 180,
+            thuePMH: parseFloat(document.getElementById('thuePMH')?.value) || 0.30,
+            chenhPMH: (parseFloat(document.getElementById('chenhPMH')?.value) || 0) / 100,
+            htlsPrem: (parseFloat(document.getElementById('giaCaoHonHTLS')?.value) || 5) / 100,
+            htlsCap: (parseFloat(document.getElementById('tranLaiHTLS')?.value) || 6) / 100,
+            htlsSpread: (parseFloat(document.getElementById('bienDoVayHTLS')?.value) || 4) / 100,
+        };
+    }
+
+    function getSchedule(type) {
+        if (type === '50') {
+            return { 0: 0.10, 2: 0.10, 5: 0.10, 8: 0.10, 10: 0.10, 12: 0.45, 18: 0.05 };
+        }
+        // Excel v8 chuẩn 30% trước bàn giao
+        return { 0: 0.05, 2: 0.05, 5: 0.05, 8: 0.05, 11: 0.10, 12: 0.65, 24: 0.05 };
+    }
+
+    function getSavRateAnn(m, sc, p) {
+        const yr = m === 0 ? 2026 : 2027 + Math.floor((m - 1) / 12);
+        if (yr <= 2027) return sc === 'downside' ? p.r27Down : p.r27Base;
+        if (yr <= 2029) return sc === 'downside' ? p.r28Down : (sc === 'upside' ? Math.max(0.05, p.r28Base - 0.005) : p.r28Base);
+        return sc === 'downside' ? p.r30Down : p.r30Base;
+    }
+
+    function getGoldGrowthAnn(m, sc, p, customG = null) {
+        if (customG !== null) return customG;
+        if (sc === 'base') return p.gBase;
+        if (sc === 'upside') return p.gUp;
+        const yr = m === 0 ? 2026 : 2027 + Math.floor((m - 1) / 12);
+        if (yr <= 2028) return p.gDown1;
+        if (yr <= 2030) return p.gDown2;
+        return Math.max(p.gDown2, 0.05);
+    }
+
+    function simulateOption(optId, sc, p, customGoldG = null) {
+        const schedA = getSchedule(p.lichType);
+        const schedB = { 0: 0.05, 2: 0.45, 12: 0.45, 24: 0.05 };
+        const cap = p.capMil;
+        let sav = cap;
+        let asset = cap;
+        let stocks = 0;
+        let loan = 0;
+        let paidCum = 0;
+        let boughtRatio = 1.0;
+        let monthlyRows = [];
+
+        // Thông số riêng cho từng phương án
+        const isHTLS = (optId === 'gold_htls' || optId === 'gold_sau_htls');
+        const htlsPrice = cap * (1 + p.htlsPrem);
+        const htlsLoanTotal = htlsPrice * 0.75;
+        const htlsMonthlyPrin = htlsLoanTotal / 240;
+
+        for (let m = 0; m <= p.sellM; m++) {
+            const rSavAnn = getSavRateAnn(m, sc, p);
+            const rSavM = Math.pow(1 + rSavAnn, 1 / 12) - 1;
+            const gGoldAnn = getGoldGrowthAnn(m, sc, p, customGoldG);
+            const gGoldM = Math.pow(1 + gGoldAnn, 1 / 12) - 1;
+
+            if (m > 0) {
+                sav *= (1 + rSavM);
+            }
+
+            let rentNet = 0;
+            let nav = 0;
+
+            if (optId === 'gold_chuan') {
+                if (m > 0) asset *= (1 + gGoldM);
+                const pay = cap * (schedA[m] || 0);
+                sav -= pay;
+                paidCum += pay;
+                if (m >= p.rentStartM) {
+                    const yRent = Math.floor((m - p.rentStartM) / 12);
+                    const baseR = sc === 'downside' ? p.rentDown : p.rentBase;
+                    const gR = sc === 'downside' ? p.rentGrowDown : p.rentGrowBase;
+                    const vac = sc === 'downside' ? p.vacDown : 0;
+                    rentNet = baseR * Math.pow(1 + gR, yRent) * (1 - vac) * (1 - p.rentTax);
+                    sav += rentNet;
+                }
+                const remainPay = Math.max(0, cap - paidCum);
+                nav = sav + asset * (1 - p.sellCost) - remainPay;
+            }
+            else if (optId === 'gold_nhanh') {
+                if (m > 0) asset *= (1 + gGoldM);
+                const pay = cap * (schedB[m] || 0);
+                sav -= pay;
+                paidCum += pay;
+                if (m === 0) sav += cap * p.hoanNhanh * (0.05 / 0.50);
+                if (m === 2) sav += cap * p.hoanNhanh * (0.45 / 0.50);
+                if (m >= p.rentStartM) {
+                    const yRent = Math.floor((m - p.rentStartM) / 12);
+                    const baseR = sc === 'downside' ? p.rentDown : p.rentBase;
+                    const gR = sc === 'downside' ? p.rentGrowDown : p.rentGrowBase;
+                    const vac = sc === 'downside' ? p.vacDown : 0;
+                    rentNet = baseR * Math.pow(1 + gR, yRent) * (1 - vac) * (1 - p.rentTax);
+                    sav += rentNet;
+                }
+                const remainPay = Math.max(0, cap - paidCum);
+                nav = sav + asset * (1 - p.sellCost) - remainPay;
+            }
+            else if (optId === 'gui_tiet_kiem') {
+                nav = sav;
+            }
+            else if (optId === 'cho_2_nam') {
+                if (m > 0) asset *= (1 + gGoldM);
+                if (m === p.thangMuaCho) {
+                    boughtRatio = sav / asset;
+                    sav = 0;
+                }
+                if (m > p.thangMuaCho) {
+                    const yRent = Math.floor(Math.max(0, m - p.rentStartM) / 12);
+                    const baseR = sc === 'downside' ? p.rentDown : p.rentBase;
+                    const gR = sc === 'downside' ? p.rentGrowDown : p.rentGrowBase;
+                    const vac = sc === 'downside' ? p.vacDown : 0;
+                    rentNet = boughtRatio * baseR * Math.pow(1 + gR, yRent) * (1 - vac) * (1 - p.rentTax);
+                    sav += rentNet;
+                    nav = sav + (boughtRatio * asset) * (1 - p.sellCost);
+                } else {
+                    nav = sav;
+                }
+            }
+            else if (optId === 'chung_khoan') {
+                const yr = m === 0 ? 2026 : 2027 + Math.floor((m - 1) / 12);
+                let rCKAnn = sc === 'base' ? p.ckBase : (sc === 'upside' ? p.ckUp : (yr <= 2027 ? p.ckDownY1 : (yr === 2028 ? 0 : 0.04)));
+                const rCKM = Math.pow(1 + rCKAnn, 1 / 12) - 1;
+                if (m > 0) stocks *= (1 + rCKM);
+                const pay = cap * (schedA[m] || 0);
+                if (pay > 0) {
+                    sav -= pay;
+                    stocks += pay * (1 - p.phiCK * 0.375); // phí mua ~0.15%
+                }
+                nav = sav + stocks * (1 - p.phiCK * 0.625); // phí+thuế bán ~0.25%
+            }
+            else if (['khu_nam', 'khu_dong', 'pmh_co_san'].includes(optId)) {
+                const isPMH = (optId === 'pmh_co_san');
+                const unitPrice = optId === 'khu_nam' ? p.giaNam : (optId === 'khu_dong' ? p.giaDong : p.giaPMH);
+                const areaBought = cap / unitPrice;
+                const spread = optId === 'khu_nam' ? p.chenhNam : (optId === 'khu_dong' ? (sc === 'downside' ? p.chenhDong / 2 : p.chenhDong) : p.chenhPMH);
+                const gOtherM = Math.pow(1 + Math.max(-0.1, gGoldAnn + spread), 1 / 12) - 1;
+                if (m > 0) asset *= (1 + gOtherM);
+
+                if (isPMH) {
+                    if (m === 0) { sav = 0; paidCum = cap; }
+                } else {
+                    const pay = cap * (schedA[m] || 0);
+                    sav -= pay;
+                    paidCum += pay;
+                }
+                const startR = isPMH ? 2 : p.rentStartM;
+                if (m >= startR) {
+                    const yRent = Math.floor((m - startR) / 12);
+                    const baseRentSqm = optId === 'khu_nam' ? p.thueNam : (optId === 'khu_dong' ? p.thueDong : p.thuePMH);
+                    const adjDown = sc === 'downside' ? 0.72 : 1.0;
+                    const gR = sc === 'downside' ? p.rentGrowDown : p.rentGrowBase;
+                    const vac = sc === 'downside' ? p.vacDown : 0;
+                    rentNet = (areaBought * baseRentSqm * adjDown) * Math.pow(1 + gR, yRent) * (1 - vac) * (1 - p.rentTax);
+                    sav += rentNet;
+                }
+                const remainPay = Math.max(0, cap - paidCum);
+                nav = sav + asset * (1 - p.sellCost) - remainPay;
+            }
+            else if (isHTLS) {
+                if (m > 0) asset *= (1 + gGoldM); // Giá bán lại không cộng 5%
+                const custSched = { 0: 0.05, 2: 0.05, 12: 0.10, 24: 0.05 };
+                const bankSched = { 2: 0.10, 12: 0.65 };
+                const payCust = htlsPrice * (custSched[m] || 0);
+                const disbBank = htlsPrice * (bankSched[m] || 0);
+                sav -= payCust;
+                paidCum += payCust;
+                loan += disbBank;
+
+                // Trả lãi & gốc theo giai đoạn
+                if (m >= 25 && m <= 36 && loan > 0) {
+                    const rateCapM = Math.min(rSavAnn + p.htlsSpread, p.htlsCap) / 12;
+                    sav -= loan * rateCapM;
+                } else if (m >= 37 && loan > 0) {
+                    const rateFloatM = (rSavAnn + p.htlsSpread) / 12;
+                    const interest = loan * rateFloatM;
+                    const prin = Math.min(loan, htlsMonthlyPrin);
+                    sav -= (interest + prin);
+                    loan -= prin;
+                }
+
+                if (m >= p.rentStartM) {
+                    const yRent = Math.floor((m - p.rentStartM) / 12);
+                    const baseR = sc === 'downside' ? p.rentDown : p.rentBase;
+                    const gR = sc === 'downside' ? p.rentGrowDown : p.rentGrowBase;
+                    const vac = sc === 'downside' ? p.vacDown : 0;
+                    rentNet = baseR * Math.pow(1 + gR, yRent) * (1 - vac) * (1 - p.rentTax);
+                    sav += rentNet;
+                }
+                const remainCust = Math.max(0, htlsPrice * 0.25 - paidCum);
+                nav = sav + asset * (1 - p.sellCost) - loan - remainCust;
+            }
+
+            monthlyRows.push({ m, sav, asset, rentNet, nav });
+        }
+
+        const last = monthlyRows[monthlyRows.length - 1];
+        return { navBil: last.nav / 1000, rows: monthlyRows };
+    }
+
+    function findBreakevenGoldGrowth(targetNavBil, sc, p) {
+        let lo = -0.08, hi = 0.28;
+        for (let iter = 0; iter < 40; iter++) {
+            const mid = (lo + hi) / 2;
+            const nav = simulateOption('gold_chuan', sc, p, mid).navBil;
+            if (nav < targetNavBil) lo = mid;
+            else hi = mid;
+        }
+        return (lo + hi) / 2;
+    }
+
+    function runFullAnalysis() {
+        const p = readParams();
+        const capBil = p.capMil / 1000;
+        const years = (p.sellM / 12).toFixed(1).replace('.0', '');
+        const endYear = 2026 + Math.round(p.sellM / 12);
+        const custPrefix = p.khachHang ? ` (${p.khachHang})` : '';
+
+        const activeOpts = selectedOptions.length ? selectedOptions : ['gui_tiet_kiem'];
+        const optList = [{ id: 'gold_chuan', label: 'A. Celesta Gold (Lịch Chuẩn)' }];
+        activeOpts.forEach(id => {
+            const found = ALL_OPTIONS.find(x => x.id === id);
+            if (found) optList.push(found);
+        });
+
+        const results = optList.map(o => {
+            const base = simulateOption(o.id, 'base', p);
+            const up = simulateOption(o.id, 'upside', p);
+            const down = simulateOption(o.id, 'downside', p);
+            const beBase = o.id === 'gold_chuan' ? null : findBreakevenGoldGrowth(base.navBil, 'base', p);
+            return { ...o, base: base.navBil, up: up.navBil, down: down.navBil, beBase, rowsBase: base.rows };
+        });
+
+        const goldRes = results[0];
+        const firstComp = results[1] || goldRes;
+        lastReportData = { p, capBil, years, endYear, results };
+
+        // Cập nhật tiêu đề
+        const titleTxt = `Cùng ${fmtNum(capBil, 2)} tỷ, ${years} năm sau: Celesta Gold đứng ở đâu so với ${firstComp.label.replace(/^[A-Z0-9]+\.\s*/, '')}?${custPrefix}`;
+        document.getElementById('printReportTitle').textContent = titleTxt;
+        document.getElementById('screenReportTitle').textContent = titleTxt;
+        document.getElementById('tableTitle').textContent = `1. Bảng So sánh Tài sản ròng tại mốc bán (Tháng ${p.sellM} – T12/${endYear} | Vốn ${fmtNum(capBil, 2)} tỷ)`;
+        document.getElementById('chart1Title').textContent = `Tài sản ròng tại mốc bán T12/${endYear} (tỷ đồng)`;
+        document.getElementById('thBaseSub').textContent = `Gold +${fmtNum(p.gBase * 100, 1)}%/năm`;
+        document.getElementById('thUpSub').textContent = `Gold +${fmtNum(p.gUp * 100, 1)}%/năm`;
+        document.getElementById('thDownSub').textContent = `0% → ${fmtNum(p.gDown2 * 100, 1)}%/năm`;
+
+        // 3 Thẻ KPI
+        const roiBase = ((goldRes.base - capBil) / capBil) * 100;
+        const diffFirstBase = goldRes.base - firstComp.base;
+        const roiDown = ((goldRes.down - capBil) / capBil) * 100;
+        const diffFirstDown = goldRes.down - firstComp.down;
+        const bePct = firstComp.beBase !== null ? fmtNum(firstComp.beBase * 100, 2) + '%/năm' : '—';
+
+        document.getElementById('kpiGrid').innerHTML = `
+            <div class="kpi-card navy">
+                <div class="kpi-lbl">Tài sản ròng Gold Chuẩn — Cơ sở</div>
+                <div class="kpi-num">${fmtNum(goldRes.base, 2)} tỷ đồng</div>
+                <div class="kpi-sub">Lãi +${fmtNum(goldRes.base - capBil, 2)} tỷ (+${fmtNum(roiBase, 1)}%) · ${diffFirstBase >= 0 ? 'Vượt' : 'Thấp hơn'} đối chiếu ${diffFirstBase >= 0 ? '+' : ''}${fmtNum(diffFirstBase, 2)} tỷ</div>
+            </div>
+            <div class="kpi-card cream">
+                <div class="kpi-lbl">Tài sản ròng Gold Chuẩn — Bất lợi</div>
+                <div class="kpi-num">${fmtNum(goldRes.down, 2)} tỷ đồng</div>
+                <div class="kpi-sub">Lãi ${goldRes.down >= capBil ? '+' : ''}${fmtNum(goldRes.down - capBil, 2)} tỷ (${roiDown >= 0 ? '+' : ''}${fmtNum(roiDown, 1)}%) · So đối chiếu ${diffFirstDown >= 0 ? '+' : ''}${fmtNum(diffFirstDown, 2)} tỷ</div>
+            </div>
+            <div class="kpi-card ice">
+                <div class="kpi-lbl">Điểm hòa vốn với ${firstComp.label.split('.')[0]}</div>
+                <div class="kpi-num">${bePct}</div>
+                <div class="kpi-sub">Tốc độ tăng giá BĐS tối thiểu để cân bằng phương án đối chiếu</div>
+            </div>
+        `;
+
+        // Bảng so sánh 3 kịch bản
+        const tbody = document.getElementById('comparisonTableBody');
+        tbody.innerHTML = results.map((r, i) => {
+            const rB = Math.round(((r.base - capBil) / capBil) * 100);
+            const rU = Math.round(((r.up - capBil) / capBil) * 100);
+            const rD = Math.round(((r.down - capBil) / capBil) * 100);
+            const diffA = r.base - goldRes.base;
+            const diffStr = i === 0 ? 'Mốc so sánh' : `<span class="${diffA >= 0 ? 'val-pos' : 'val-neg'}">${diffA >= 0 ? '+' : ''}${fmtNum(diffA, 2)} tỷ</span>`;
+            const beStr = i === 0 ? '—' : `<strong style="color:var(--navy);">${fmtNum(r.beBase * 100, 2)}%/năm</strong>`;
+            const downCls = (i === 0 && r.down < firstComp.down) ? 'val-neg' : '';
+            return `
+                <tr class="${i === 0 ? 'row-highlight' : ''}">
+                    <td><strong>${r.label}</strong></td>
+                    <td>${fmtNum(r.base, 2)} tỷ (${rB >= 0 ? '+' : ''}${rB}%)</td>
+                    <td>${fmtNum(r.up, 2)} tỷ (${rU >= 0 ? '+' : ''}${rU}%)</td>
+                    <td class="${downCls}">${fmtNum(r.down, 2)} tỷ (${rD >= 0 ? '+' : ''}${rD}%)</td>
+                    <td>${diffStr}</td>
+                    <td>${beStr}</td>
+                </tr>
+            `;
+        }).join('');
+
+        // Dòng giải thích tỷ suất sinh lời tổng cộng ngay dưới bảng
+        document.getElementById('roiFootnote').textContent =
+            `Ghi chú: Con số phần trăm trong ngoặc đơn (ví dụ +${Math.round(roiBase)}%) là tỷ suất sinh lời tổng cộng (lũy kế sau ${years} năm) tính trên số vốn đầu tư ban đầu (${fmtNum(capBil, 2)} tỷ) tại thời điểm bán tất toán T12/${endYear} (đã trừ chi phí bán ${fmtNum(p.sellCost * 100, 1)}%).`;
+
+        // Vẽ 2 biểu đồ
+        renderCharts(results, capBil, p);
+
+        // Ý chính phân tích
+        document.getElementById('keyInsightsBody').innerHTML = `
+            <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+                <li><strong>Vị thế Kịch bản Cơ sở (+${fmtNum(p.gBase * 100, 1)}%/năm):</strong> Tài sản ròng Celesta Gold Lịch Chuẩn đạt <strong>${fmtNum(goldRes.base, 2)} tỷ</strong> (+${fmtNum(roiBase, 1)}% trên vốn ${fmtNum(capBil, 2)} tỷ), ${diffFirstBase >= 0 ? 'vượt trội' : 'chênh lệch'} <strong>${diffFirstBase >= 0 ? '+' : ''}${fmtNum(diffFirstBase, 2)} tỷ</strong> so với ${firstComp.label} (${fmtNum(firstComp.base, 2)} tỷ).</li>
+                <li><strong>Nhìn thẳng Kịch bản Bất lợi:</strong> Nếu giá BĐS đi ngang ${fmtNum(p.gDown1 * 100, 0)}% trong 2 năm đầu rồi tăng ${fmtNum(p.gDown2 * 100, 0)}%/năm, tiền thuê giảm còn ${p.rentDown} tr/tháng và trống ${Math.round(p.vacDown * 100)}% trong khi lãi suất tiết kiệm ở mức cao, Gold Chuẩn đạt <strong>${fmtNum(goldRes.down, 2)} tỷ</strong> (${diffFirstDown >= 0 ? 'cao hơn' : 'thấp hơn'} ${firstComp.label} ${diffFirstDown >= 0 ? '+' : ''}${fmtNum(diffFirstDown, 2)} tỷ).</li>
+                <li><strong>Ý nghĩa Điểm hòa vốn (${bePct}):</strong> Gold Chuẩn chỉ cần tốc độ tăng giá bình quân đạt ngưỡng này (so với trung bình 10 năm TP.HCM ~11%/năm theo CBRE) là cân bằng hoàn toàn với phương án đối chiếu.</li>
+                <li><strong>Lưu ý chính sách HTLS (nếu có chọn):</strong> Giá trị cốt lõi của gói HTLS 3 năm là giảm vốn tự có ban đầu xuống 20% đến khi nhận nhà; kết quả Tài sản ròng thường thấp hơn nhẹ Lịch Chuẩn do giá mua +${fmtNum(p.htlsPrem * 100, 0)}% và phát sinh nghĩa vụ trả gốc + lãi thả nổi từ tháng 37.</li>
+            </ul>
+        `;
+
+        // Kịch bản 6 bước
+        renderSalesScript(results, capBil, years, endYear, p);
+
+        document.getElementById('outputSection').style.display = 'block';
+        document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCharts(results, capBil, p) {
+        if (typeof Chart === 'undefined') return;
+
+        // Chart 1: Cột nhóm Tài sản ròng
+        if (chart1Instance) chart1Instance.destroy();
+        const ctx1 = document.getElementById('profitChart').getContext('2d');
+        const barLabelPlugin = {
+            id: 'barLabels',
+            afterDatasetsDraw(chart) {
+                const { ctx, scales } = chart;
+                ctx.save();
+                ctx.font = 'bold 10px Segoe UI, Arial';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#1B365D';
+                chart.data.datasets.forEach((ds, i) => {
+                    const meta = chart.getDatasetMeta(i);
+                    meta.data.forEach((bar, idx) => {
+                        const v = ds.data[idx];
+                        if (v > 0) ctx.fillText(fmtNum(v, 2), bar.x, bar.y - 5);
+                    });
+                });
+                // Đường vốn ban đầu
+                const yCap = scales.y.getPixelForValue(capBil);
+                ctx.beginPath();
+                ctx.setLineDash([5, 4]);
+                ctx.strokeStyle = '#D62728';
+                ctx.lineWidth = 1.6;
+                ctx.moveTo(scales.x.left, yCap);
+                ctx.lineTo(scales.x.right, yCap);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.fillStyle = '#D62728';
+                ctx.textAlign = 'left';
+                ctx.fillText(`Vốn gốc: ${fmtNum(capBil, 2)} tỷ`, scales.x.left + 6, yCap - 5);
+                ctx.restore();
+            }
+        };
+
+        chart1Instance = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: results.map(r => r.label.replace(/\s*\(.*?\)/g, '')),
+                datasets: [
+                    { label: 'Cơ sở', data: results.map(r => Number(r.base.toFixed(2))), backgroundColor: '#1B365D' },
+                    { label: 'Biên cao', data: results.map(r => Number(r.up.toFixed(2))), backgroundColor: '#9A7336' },
+                    { label: 'Bất lợi', data: results.map(r => Number(r.down.toFixed(2))), backgroundColor: '#B8AFA6' }
+                ]
+            },
+            plugins: [barLabelPlugin],
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 20 } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Tỷ đồng' } } },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // Chart 2: Đường Điểm hòa vốn
+        if (chart2Instance) chart2Instance.destroy();
+        const ctx2 = document.getElementById('breakevenChart').getContext('2d');
+        const gAxis = [0, 2, 4, 6, 8, 10, 12, 14, 15];
+        const goldCurve = gAxis.map(g => Number(simulateOption('gold_chuan', 'base', p, g / 100).navBil.toFixed(2)));
+        const compColors = ['#9A7336', '#1E7E6C', '#6D28D9', '#0284C7'];
+
+        const ds2 = [{
+            label: 'A. Gold Lịch Chuẩn',
+            data: goldCurve,
+            borderColor: '#1B365D',
+            backgroundColor: '#1B365D',
+            borderWidth: 2.6,
+            tension: 0.25,
+            pointRadius: 3
+        }];
+
+        results.slice(1, 4).forEach((r, idx) => {
+            ds2.push({
+                label: `${r.label.split('.')[0]} (Hòa vốn ${fmtNum(r.beBase * 100, 2)}%/năm)`,
+                data: gAxis.map(() => Number(r.base.toFixed(2))),
+                borderColor: compColors[idx % compColors.length],
+                borderDash: [6, 4],
+                borderWidth: 2,
+                pointRadius: 0
+            });
+        });
+
+        chart2Instance = new Chart(ctx2, {
+            type: 'line',
+            data: { labels: gAxis.map(g => g + '%'), datasets: ds2 },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { title: { display: true, text: 'Tốc độ tăng giá Gold (%/năm)' } },
+                    y: { title: { display: true, text: 'Tài sản ròng (tỷ đồng)' } }
+                },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    }
+
+    function renderSalesScript(results, capBil, years, endYear, p) {
+        const kh = p.khachHang || 'Anh/Chị';
+        const gold = results[0];
+        const comp = results[1] || gold;
+        const diffBase = gold.base - comp.base;
+        const diffDown = gold.down - comp.down;
+        const beStr = comp.beBase !== null ? fmtNum(comp.beBase * 100, 2) + '%/năm' : '—';
+
+        const steps = [
+            {
+                t: 'Bước 1 — Mở đầu xin phép khung (Không đoán giá, đặt cùng vốn lên bàn cân)',
+                b: `"${kh} ơi, hôm nay em không đoán giá thị trường tăng bao nhiêu hay hứa hẹn lợi nhuận. Em xin phép đặt cùng một số vốn ${fmtNum(capBil, 2)} tỷ đồng lên bàn cân công bằng đến mốc T12/${endYear}: các kênh so sánh chỉ nhận đúng số tiền và đúng ngày đóng theo lịch Celesta Gold, phần vốn chưa đến hạn đóng đều được gửi tiết kiệm hưởng lãi ở mọi phương án."`
+            },
+            {
+                t: 'Bước 2 — Hỏi trước khi trình bày (3 câu hỏi khóa khẩu vị)',
+                b: `"Trước khi nhìn vào các con số, em xin hỏi nhanh ${kh} 3 ý:\n1. Hiện khoản vốn ${fmtNum(capBil, 2)} tỷ này ${kh} đang để ở kênh nào?\n2. Trong trung hạn ${years} năm, ${kh} kỳ vọng mức sinh lời bình quân khoảng bao nhiêu %/năm?\n3. ${kh} dự kiến nắm giữ tài sản trong bao lâu và ưu tiên dòng tiền thuê hay tăng trưởng giá vốn?"`
+            },
+            {
+                t: 'Bước 3 — Trình bày Cơ sở → Bất lợi (Nói thẳng rủi ro không né tránh)',
+                b: `"Nhìn vào bảng và biểu đồ cột bên trái (đã trừ chi phí bán ${fmtNum(p.sellCost * 100, 1)}%):\n• Kịch bản Cơ sở (tăng ${fmtNum(p.gBase * 100, 1)}%/năm): Gold Lịch Chuẩn đạt ${fmtNum(gold.base, 2)} tỷ, ${diffBase >= 0 ? 'vượt' : 'thấp hơn'} ${comp.label} (${fmtNum(comp.base, 2)} tỷ) là ${diffBase >= 0 ? '+' : ''}${fmtNum(diffBase, 2)} tỷ.\n• Kịch bản Bất lợi (giá đi ngang 2 năm đầu rồi tăng ${fmtNum(p.gDown2 * 100, 0)}%/năm, thuê ${p.rentDown} tr/tháng và trống ${Math.round(p.vacDown * 100)}%): Gold Chuẩn còn ${fmtNum(gold.down, 2)} tỷ, so với ${comp.label} (${fmtNum(comp.down, 2)} tỷ) chênh ${diffDown >= 0 ? '+' : ''}${fmtNum(diffDown, 2)} tỷ."`
+            },
+            {
+                t: 'Bước 4 — Đặt khách vào Điểm hòa vốn',
+                b: `"Nhìn sang biểu đồ đường bên phải, Điểm hòa vốn của Gold Chuẩn so với ${comp.label} là ${beStr} — trong khi trung bình 10 năm căn hộ TP.HCM theo CBRE khoảng 11%/năm. ${kh} tự đặt mình vào biểu đồ này: với vị trí mặt tiền Nguyễn Hữu Thọ và loạt hạ tầng Khu Nam, ${kh} tin tốc độ tăng giá bình quân sẽ nằm trên hay dưới ngưỡng ${beStr} ạ?"`
+            },
+            {
+                t: 'Bước 5 — Nói điều thật thà & Tuân thủ nguyên tắc',
+                b: `"Em xin chia sẻ thẳng thắn: đây là phép tính dựa trên giả định để ${kh} tham khảo, không phải dự báo hay cam kết lợi nhuận; mô hình chưa bao gồm phí bảo trì (2%), phí quản lý vận hành, phí trả nợ trước hạn và ưu đãi booking sớm 2%."`
+            },
+            {
+                t: 'Bước 6 — Chốt bước tiếp theo',
+                b: `"Nếu ${kh} muốn thử thay 3 con số theo góc nhìn riêng (tốc độ tăng giá, giá thuê kỳ vọng, năm dự định bán), em nhập ngay vào công cụ này để ${kh} xem kết quả tại chỗ. Hoặc em mời ${kh} ghé Nhà mẫu Celesta Avenue (304–306–308 Nguyễn Hữu Thọ) để trải nghiệm thực tế và chọn mã căn phù hợp nhất ạ."`
+            }
+        ];
+
+        document.getElementById('salesScriptBody').innerHTML = steps.map(s => `
+            <div class="script-step">
+                <h4>${s.t}</h4>
+                <p>${s.b}</p>
+            </div>
+        `).join('');
+        window._latestScriptText = steps.map(s => `${s.t}\n${s.b}`).join('\n\n');
+    }
+
+    function copySalesScript() {
+        if (!window._latestScriptText) return;
+        navigator.clipboard.writeText(window._latestScriptText).then(() => {
+            alert('Đã copy toàn bộ kịch bản 6 bước vào bộ nhớ tạm!');
+        });
+    }
+
+    function exportToExcel() {
+        if (!lastReportData || typeof XLSX === 'undefined') {
+            alert('Vui lòng chạy phân tích trước (và đảm bảo máy đang kết nối mạng để tải thư viện xuất Excel).');
+            return;
+        }
+        const { p, capBil, endYear, results } = lastReportData;
+        const wb = XLSX.utils.book_new();
+
+        const s1 = [
+            ['BẢNG GIẢ ĐỊNH ĐẦU TƯ CELESTA GOLD', ''],
+            ['Nguyên tắc so sánh', 'Cùng 1 số tiền đầu tư như vào Gold sẽ đầu tư vào phương án khác; phần chưa đến hạn được gửi tiết kiệm ở mọi phương án.'],
+            ['Khách hàng', p.khachHang || 'Khách hàng đầu tư'],
+            ['Diện tích (m²)', p.dt],
+            ['Đơn giá Celesta Gold (tr/m²)', p.gia],
+            ['Tổng vốn đầu tư (tỷ đồng)', Number(capBil.toFixed(2))],
+            ['Tháng bán dự kiến (từ T12/2026)', p.sellM],
+            ['Chi phí bán BĐS (%)', p.sellCost * 100],
+            ['Tiền thuê Cơ sở / Bất lợi (tr/tháng)', `${p.rentBase} / ${p.rentDown}`],
+            ['Tăng giá Gold Cơ sở / Biên cao / Bất lợi (%/năm)', `${p.gBase * 100}% / ${p.gUp * 100}% / ${p.gDown1 * 100}%-${p.gDown2 * 100}%`]
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s1), '1. Gia dinh');
+
+        const s2 = [
+            [`SO SÁNH TÀI SẢN RÒNG TẠI T12/${endYear} (TỶ ĐỒNG)`, '', '', '', '', ''],
+            ['Phương án', 'Cơ sở (tỷ)', 'Biên cao (tỷ)', 'Bất lợi (tỷ)', 'Chênh lệch Cơ sở vs Gold A (tỷ)', 'Điểm hòa vốn Gold (%/năm)'],
+            ...results.map((r, i) => [
+                r.label,
+                Number(r.base.toFixed(2)),
+                Number(r.up.toFixed(2)),
+                Number(r.down.toFixed(2)),
+                i === 0 ? 0 : Number((r.base - results[0].base).toFixed(2)),
+                i === 0 ? '-' : Number((r.beBase * 100).toFixed(2))
+            ])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s2), '2. So sanh & Hoa von');
+
+        const s3Header = ['Tháng (m)', ...results.map(r => r.label + ' (tr)')];
+        const s3Rows = [s3Header];
+        for (let m = 0; m <= p.sellM; m++) {
+            s3Rows.push([m, ...results.map(r => Number(r.rowsBase[m].nav.toFixed(1)))]);
+        }
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s3Rows), '3. Chi tiet thang (CS)');
+
+        const safeName = (p.khachHang || 'KhachHang').replace(/[^a-zA-Z0-9]/g, '_');
+        XLSX.writeFile(wb, `Celesta_Gold_So_Sanh_${safeName}.xlsx`);
+    }
+</script>
+</body>
+</html>
