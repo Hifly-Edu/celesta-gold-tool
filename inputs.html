@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Celesta Gold — Thiết lập Giả định & Phân tích Đầu tư</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
@@ -20,16 +23,19 @@
             --border: #E2E8F0;
             --danger: #B91C1C;
             --success: #15803D;
+            --font-sans: 'Be Vietnam Pro', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+            --font-serif: 'Lora', 'Be Vietnam Pro', 'Segoe UI', serif;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--font-sans);
             background-color: var(--bg);
             color: var(--slate);
-            line-height: 1.5;
-            font-size: 15px;
+            line-height: 1.55;
+            font-size: 14.5px;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* Navbar */
@@ -49,20 +55,20 @@
         }
         .navbar-brand {
             color: #FFFFFF;
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 1.35rem;
+            font-family: var(--font-serif);
+            font-size: 1.32rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 10px;
         }
         .brand-badge {
-            font-family: 'Segoe UI', sans-serif;
-            font-size: 0.72rem;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
             font-weight: 600;
-            letter-spacing: 1px;
+            letter-spacing: 0.9px;
             text-transform: uppercase;
             background: rgba(154, 115, 54, 0.25);
             color: #F3D9A4;
@@ -80,7 +86,7 @@
             padding: 7px 14px;
             border-radius: 6px;
             text-decoration: none;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             transition: all 0.2s;
         }
@@ -92,7 +98,7 @@
         /* Layout Container */
         .container {
             max-width: 1180px;
-            margin: 26px auto 56px;
+            margin: 26px auto 32px;
             padding: 0 18px;
         }
 
@@ -104,7 +110,7 @@
             border-radius: 8px;
             padding: 14px 18px;
             margin-bottom: 14px;
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             color: var(--navy);
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
@@ -114,7 +120,7 @@
             border-radius: 8px;
             padding: 10px 16px;
             margin-bottom: 24px;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: #475569;
         }
 
@@ -123,14 +129,16 @@
             margin-bottom: 22px;
         }
         .page-title h1 {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 1.75rem;
+            font-family: var(--font-serif);
+            font-size: 1.72rem;
+            font-weight: 700;
             color: var(--navy);
-            margin-bottom: 4px;
+            margin-bottom: 5px;
+            letter-spacing: -0.2px;
         }
         .page-title p {
             color: var(--muted);
-            font-size: 0.93rem;
+            font-size: 0.92rem;
         }
 
         /* Cards */
@@ -153,13 +161,13 @@
             gap: 8px;
         }
         .section-header h2 {
-            font-size: 1.02rem;
+            font-size: 1rem;
             font-weight: 700;
             color: var(--navy);
             margin: 0;
         }
         .section-tag {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             color: var(--gold);
             background: var(--gold-soft);
@@ -172,10 +180,7 @@
         }
 
         /* Responsive Grid */
-        .grid {
-            display: grid;
-            gap: 16px;
-        }
+        .grid { display: grid; gap: 16px; }
         .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -189,26 +194,16 @@
         }
 
         /* Form Elements */
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .form-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--slate);
-        }
-        .form-hint {
-            font-size: 0.76rem;
-            color: var(--muted);
-        }
+        .field-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-label { font-size: 0.84rem; font-weight: 600; color: var(--slate); }
+        .form-hint { font-size: 0.75rem; color: var(--muted); }
         .form-control, .form-select {
             width: 100%;
             padding: 9px 12px;
             border: 1px solid #CBD5E1;
             border-radius: 6px;
-            font-size: 0.94rem;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
             color: var(--navy);
             font-weight: 600;
             background: #FFFFFF;
@@ -231,23 +226,11 @@
             gap: 10px;
             margin-top: 16px;
         }
-        .capital-banner .cap-label {
-            font-size: 0.88rem;
-            color: var(--slate);
-            font-weight: 600;
-        }
-        .capital-banner .cap-val {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--navy);
-        }
+        .capital-banner .cap-label { font-size: 0.87rem; color: var(--slate); font-weight: 600; }
+        .capital-banner .cap-val { font-size: 1.2rem; font-weight: 800; color: var(--navy); }
 
-        /* Quick Option Pills (nếu người dùng mở thẳng inputs.html hoặc muốn thêm/bớt nhanh) */
-        .pill-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        /* Quick Option Pills */
+        .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
         .opt-pill {
             display: inline-flex;
             align-items: center;
@@ -256,7 +239,7 @@
             border-radius: 999px;
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 600;
             color: var(--slate);
             cursor: pointer;
@@ -285,7 +268,8 @@
             border: 2px solid var(--gold);
             padding: 13px 34px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.98rem;
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(27, 54, 93, 0.22);
@@ -300,31 +284,25 @@
             background: #FFFFFF;
             color: var(--navy);
             border: 1.5px solid var(--navy);
-            padding: 9px 18px;
+            padding: 8px 15px;
             border-radius: 7px;
-            font-size: 0.88rem;
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
-        .btn-action:hover {
-            background: var(--navy);
-            color: #FFFFFF;
-        }
-        .btn-action.gold {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-        .btn-action.gold:hover {
-            background: var(--gold);
-            color: #FFFFFF;
-        }
+        .btn-action:hover { background: var(--navy); color: #FFFFFF; }
+        .btn-action.gold { border-color: var(--gold); color: var(--gold); }
+        .btn-action.gold:hover { background: var(--gold); color: #FFFFFF; }
+        .btn-action.solid-navy { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+        .btn-action.solid-navy:hover { background: var(--gold); border-color: var(--gold); }
 
         /* Output Section */
-        .output-section {
-            display: none;
-            margin-top: 32px;
-        }
+        .output-section { display: none; margin-top: 32px; }
         .output-toolbar {
             display: flex;
             justify-content: space-between;
@@ -345,61 +323,42 @@
             gap: 14px;
             margin-bottom: 20px;
         }
-        @media (max-width: 768px) {
-            .kpi-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 768px) { .kpi-grid { grid-template-columns: 1fr; } }
         .kpi-card {
             border-radius: 10px;
             padding: 16px 18px;
             border: 1px solid var(--border);
             border-top: 4px solid var(--gold);
         }
-        .kpi-card.navy {
-            background: var(--navy);
-            color: #FFFFFF;
-        }
-        .kpi-card.cream {
-            background: var(--gold-soft);
-            color: var(--navy);
-        }
-        .kpi-card.ice {
-            background: #EEF3F8;
-            color: var(--navy);
-        }
+        .kpi-card.navy { background: var(--navy); color: #FFFFFF; }
+        .kpi-card.cream { background: var(--gold-soft); color: var(--navy); }
+        .kpi-card.ice { background: #EEF3F8; color: var(--navy); }
         .kpi-lbl {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
-            opacity: 0.88;
-            margin-bottom: 4px;
+            opacity: 0.9;
+            margin-bottom: 5px;
         }
         .kpi-card.navy .kpi-lbl { color: #E8C784; }
         .kpi-num {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 1.6rem;
-            font-weight: 700;
+            font-family: var(--font-sans);
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
             margin-bottom: 4px;
         }
-        .kpi-sub {
-            font-size: 0.82rem;
-            opacity: 0.92;
-        }
+        .kpi-sub { font-size: 0.8rem; opacity: 0.92; }
 
         /* Tables */
-        .table-wrap {
-            overflow-x: auto;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
         th {
             background: var(--navy);
             color: #FFFFFF;
             font-weight: 700;
-            padding: 10px 10px;
+            padding: 10px;
             text-align: center;
             border: 1px solid #2A4A78;
         }
@@ -416,7 +375,7 @@
         .val-neg { color: var(--danger); font-weight: 700; }
         .table-footnote {
             margin-top: 8px;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-style: italic;
             color: #475569;
         }
@@ -428,9 +387,7 @@
             gap: 18px;
             margin-bottom: 20px;
         }
-        @media (max-width: 860px) {
-            .charts-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 860px) { .charts-grid { grid-template-columns: 1fr; } }
         .chart-box {
             background: #FFFFFF;
             border: 1px solid var(--border);
@@ -438,18 +395,60 @@
             padding: 14px 16px;
         }
         .chart-title {
-            font-size: 0.92rem;
+            font-size: 0.91rem;
             font-weight: 700;
             color: var(--navy);
             text-align: center;
             margin-bottom: 10px;
         }
-        .chart-canvas-wrap {
-            position: relative;
-            height: 310px;
-        }
+        .chart-canvas-wrap { position: relative; height: 325px; }
 
-        /* Script Steps */
+        /* Dropdown Script Card */
+        .script-dropdown-bar {
+            background: #F8FAFC;
+            padding: 13px 20px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .script-toggle-btn {
+            background: transparent;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            padding: 2px 0;
+            text-align: left;
+        }
+        .script-toggle-btn:hover { color: var(--gold); }
+        .chevron-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--navy);
+            color: #FFFFFF;
+            padding: 3px 10px;
+            border-radius: 999px;
+            transition: background 0.15s;
+        }
+        .script-toggle-btn:hover .chevron-badge { background: var(--gold); }
+        .script-body-collapse {
+            display: none;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .script-body-collapse.open { display: block; }
+
         .script-step {
             border-left: 4px solid var(--navy);
             background: #F8FAFC;
@@ -457,15 +456,27 @@
             border-radius: 0 8px 8px 0;
             margin-bottom: 12px;
         }
-        .script-step h4 {
-            font-size: 0.94rem;
-            color: var(--navy);
-            margin-bottom: 4px;
+        .script-step h4 { font-size: 0.92rem; color: var(--navy); margin-bottom: 4px; }
+        .script-step p { font-size: 0.87rem; color: var(--slate); white-space: pre-line; }
+
+        /* Site Footer Disclaimer */
+        .site-footer {
+            background: var(--navy-dark);
+            color: #CBD5E1;
+            border-top: 3px solid var(--gold);
+            padding: 18px 20px;
+            text-align: center;
+            font-size: 0.83rem;
+            margin-top: 36px;
         }
-        .script-step p {
+        .site-footer strong {
+            color: #F3D9A4;
             font-size: 0.88rem;
-            color: var(--slate);
-            white-space: pre-line;
+        }
+        .site-footer .footer-sub {
+            margin-top: 4px;
+            font-size: 0.76rem;
+            color: #94A3B8;
         }
 
         /* Print 1-page A4 */
@@ -478,7 +489,7 @@
             .output-section { display: block !important; margin-top: 0; }
             .print-only-header { display: block !important; margin-bottom: 8px; }
             .print-only-header .sub { font-size: 9px; font-weight: 700; color: var(--gold); letter-spacing: 0.6px; }
-            .print-only-header h1 { font-family: Georgia, serif; font-size: 16px; color: var(--navy); margin: 2px 0 4px; }
+            .print-only-header h1 { font-family: var(--font-serif); font-size: 16px; color: var(--navy); margin: 2px 0 4px; }
             .principle-box { padding: 6px 10px; font-size: 9px; margin-bottom: 8px; }
             .kpi-grid { gap: 8px; margin-bottom: 8px; }
             .kpi-card { padding: 8px 10px; }
@@ -493,8 +504,10 @@
             .table-footnote { font-size: 8.5px; margin-top: 4px; }
             .charts-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
             .chart-box { padding: 6px 8px; }
-            .chart-canvas-wrap { height: 190px; }
+            .chart-canvas-wrap { height: 195px; }
             .disclaimer-box { padding: 5px 8px; font-size: 8.5px; margin: 4px 0 0; }
+            .site-footer { background: #FFFFFF; color: #475569; border-top: 1px solid #CBD5E1; padding: 6px 0 0; margin-top: 6px; font-size: 8.5px; }
+            .site-footer strong { color: var(--navy); font-size: 8.5px; }
         }
     </style>
 </head>
@@ -688,7 +701,7 @@
             </div>
         </div>
 
-        <!-- 4. Phương án đang so sánh (Cho phép bật/tắt nhanh ngay tại trang này) -->
+        <!-- 4. Phương án đang so sánh -->
         <div class="section-card">
             <div class="section-header">
                 <h2>4. Phương án So sánh với Gold Lịch Chuẩn</h2>
@@ -717,13 +730,13 @@
 
         <div class="output-toolbar no-print">
             <div>
-                <strong style="color:var(--navy); font-size:1.05rem;" id="screenReportTitle">Kết quả So sánh Đầu tư Celesta Gold</strong>
-                <div style="font-size:0.82rem; color:var(--muted);">Báo cáo đã tự động tính dòng tiền hàng tháng & Điểm hòa vốn chính xác</div>
+                <strong style="color:var(--navy); font-size:1.02rem;" id="screenReportTitle">Kết quả So sánh Đầu tư Celesta Gold</strong>
+                <div style="font-size:0.81rem; color:var(--muted);">Báo cáo tự động tính dòng tiền hàng tháng & Điểm hòa vốn chính xác</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn-action" onclick="window.print()">In / Xuất PDF 1 Trang A4</button>
+                <button type="button" class="btn-action solid-navy" onclick="downloadOnePageReportDoc()">Tải Báo cáo 1 Trang (.doc)</button>
+                <button type="button" class="btn-action" onclick="window.print()">In / Lưu PDF 1 Trang A4</button>
                 <button type="button" class="btn-action gold" onclick="exportToExcel()">Tải Excel (.xlsx)</button>
-                <button type="button" class="btn-action" onclick="copySalesScript()">Copy Kịch bản 6 Bước</button>
             </div>
         </div>
 
@@ -741,9 +754,9 @@
                         <thead>
                             <tr>
                                 <th>Phương án đầu tư</th>
-                                <th>Cơ sở<br><span style="font-weight:400; font-size:0.78rem;" id="thBaseSub"></span></th>
-                                <th>Biên cao<br><span style="font-weight:400; font-size:0.78rem;" id="thUpSub"></span></th>
-                                <th>Bất lợi<br><span style="font-weight:400; font-size:0.78rem;" id="thDownSub"></span></th>
+                                <th>Cơ sở<br><span style="font-weight:400; font-size:0.76rem;" id="thBaseSub"></span></th>
+                                <th>Biên cao<br><span style="font-weight:400; font-size:0.76rem;" id="thUpSub"></span></th>
+                                <th>Bất lợi<br><span style="font-weight:400; font-size:0.76rem;" id="thDownSub"></span></th>
                                 <th>Chênh lệch Cơ sở<br>vs. Gold Chuẩn</th>
                                 <th>Điểm hòa vốn Gold<br>(%/năm)</th>
                             </tr>
@@ -767,29 +780,43 @@
             </div>
         </div>
 
-        <!-- Nhận định cốt lõi (hiển thị cả trên bản in 1 trang A4) -->
+        <!-- Nhận định cốt lõi -->
         <div class="section-card">
             <div class="section-header">
                 <h2>2. Điểm cốt lõi cần lưu ý khi ra quyết định</h2>
             </div>
-            <div class="card-body" id="keyInsightsBody" style="font-size:0.9rem;"></div>
+            <div class="card-body" id="keyInsightsBody" style="font-size:0.89rem;"></div>
         </div>
 
-        <!-- Miễn trừ trách nhiệm cuối trang in -->
+        <!-- Miễn trừ trách nhiệm cuối trang báo cáo -->
         <div class="disclaimer-box" id="printDisclaimer">
             <strong>Lưu ý tuân thủ:</strong> Đây là phép tính dựa trên giả định để tham khảo, không phải dự báo hay cam kết lợi nhuận; chưa bao gồm phí bảo trì (2%), phí quản lý vận hành, phí trả nợ trước hạn và ưu đãi booking sớm 2%.
         </div>
 
-        <!-- Kịch bản Trình bày 6 Bước (Chỉ hiện trên màn hình cho đại lý, tự ẩn khi in tờ 1 trang cho khách) -->
+        <!-- 3. Kịch bản Trình bày 6 Bước dạng Dropdown + Nút Tải xuống & Copy -->
         <div class="section-card no-print" id="scriptCard" style="margin-top:24px;">
-            <div class="section-header">
-                <h2>3. Kịch bản Trình bày 6 Bước cho Chuyên viên Tư vấn</h2>
-                <button type="button" class="btn-action gold" style="padding:5px 12px; font-size:0.8rem;" onclick="copySalesScript()">Copy toàn bộ lời thoại</button>
+            <div class="script-dropdown-bar">
+                <button type="button" class="script-toggle-btn" id="scriptToggleBtn" onclick="toggleSalesScript()">
+                    <span>3. Kịch bản Trình bày 6 Bước cho Chuyên viên Tư vấn</span>
+                    <span class="chevron-badge" id="scriptChevron">▼ Mở xem</span>
+                </button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-action" style="padding:6px 12px; font-size:0.8rem;" onclick="copySalesScript()">Copy lời thoại</button>
+                    <button type="button" class="btn-action gold" style="padding:6px 12px; font-size:0.8rem;" onclick="downloadSalesScriptDoc()">Tải xuống Kịch bản (.doc)</button>
+                </div>
             </div>
-            <div class="card-body" id="salesScriptBody"></div>
+            <div class="script-body-collapse" id="salesScriptCollapse">
+                <div id="salesScriptBody"></div>
+            </div>
         </div>
     </div>
 </div>
+
+<!-- Footer Disclaimer cuối trang website -->
+<footer class="site-footer">
+    <div><strong>Giả định tính toán của Đại lý và góc nhìn cá nhân.</strong></div>
+    <div class="footer-sub">Công cụ chỉ mang tính chất mô phỏng tham khảo dựa trên thông số do người dùng tự nhập, không phải tài liệu chính thức hay cam kết lợi nhuận từ Chủ đầu tư.</div>
+</footer>
 
 <script>
     const ALL_OPTIONS = [
@@ -886,13 +913,13 @@
             </div>`,
         'khu_dong': `
             <div class="section-card" data-opt-card="khu_dong">
-                <div class="section-header"><h2>Giả định riêng: G. BĐS Khu Đông (Tham chiếu Masteri Cosmo Central)</h2></div>
+                <div class="section-header"><h2>Giả định riêng: G. BĐS Khu Đông</h2></div>
                 <div class="card-body">
                     <div class="grid grid-3">
                         <div class="field-group">
                             <label class="form-label">Đơn giá Khu Đông (tr/m²)</label>
                             <input type="number" step="1" class="form-control" id="giaKhuDong" value="150">
-                            <span class="form-hint">CBRE Q2/2026: ~150 tr/m²</span>
+                            <span class="form-hint">Mặt bằng giá sơ cấp tham chiếu khu Đông</span>
                         </div>
                         <div class="field-group">
                             <label class="form-label">Tiền thuê Cơ sở (tr/m²/tháng)</label>
@@ -964,9 +991,17 @@
     let chart1Instance = null;
     let chart2Instance = null;
     let lastReportData = null;
+    let latestScriptSteps = [];
 
     function fmtNum(v, d = 2) {
         return Number(v).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function toggleSalesScript() {
+        const body = document.getElementById('salesScriptCollapse');
+        const chev = document.getElementById('scriptChevron');
+        const isOpen = body.classList.toggle('open');
+        chev.textContent = isOpen ? '▲ Thu gọn' : '▼ Mở xem';
     }
 
     function updateCapitalDisplay() {
@@ -1011,7 +1046,7 @@
             selectedOptions = JSON.parse(localStorage.getItem('selectedOptions') || '[]');
         } catch { selectedOptions = []; }
         if (!Array.isArray(selectedOptions) || selectedOptions.length === 0) {
-            selectedOptions = ['gui_tiet_kiem']; // Mặc định có sẵn Gửi tiết kiệm nếu mở trực tiếp inputs.html
+            selectedOptions = ['gui_tiet_kiem'];
         }
 
         document.getElementById('layoutSelect').addEventListener('change', (e) => {
@@ -1060,7 +1095,6 @@
             r28Down: (parseFloat(document.getElementById('lsTK2028BL').value) || 7.75) / 100,
             r30Base: (parseFloat(document.getElementById('lsTK2030').value) || 6) / 100,
             r30Down: (parseFloat(document.getElementById('lsTK2030BL').value) || 7) / 100,
-            // Option specific
             hoanNhanh: (parseFloat(document.getElementById('tyLeHoanTien')?.value) || 7) / 100,
             thangMuaCho: parseInt(document.getElementById('thangMuaCho')?.value, 10) || 24,
             ckBase: (parseFloat(document.getElementById('ckCoSo')?.value) || 10) / 100,
@@ -1086,7 +1120,6 @@
         if (type === '50') {
             return { 0: 0.10, 2: 0.10, 5: 0.10, 8: 0.10, 10: 0.10, 12: 0.45, 18: 0.05 };
         }
-        // Excel v8 chuẩn 30% trước bàn giao
         return { 0: 0.05, 2: 0.05, 5: 0.05, 8: 0.05, 11: 0.10, 12: 0.65, 24: 0.05 };
     }
 
@@ -1119,7 +1152,6 @@
         let boughtRatio = 1.0;
         let monthlyRows = [];
 
-        // Thông số riêng cho từng phương án
         const isHTLS = (optId === 'gold_htls' || optId === 'gold_sau_htls');
         const htlsPrice = cap * (1 + p.htlsPrem);
         const htlsLoanTotal = htlsPrice * 0.75;
@@ -1131,9 +1163,7 @@
             const gGoldAnn = getGoldGrowthAnn(m, sc, p, customGoldG);
             const gGoldM = Math.pow(1 + gGoldAnn, 1 / 12) - 1;
 
-            if (m > 0) {
-                sav *= (1 + rSavM);
-            }
+            if (m > 0) sav *= (1 + rSavM);
 
             let rentNet = 0;
             let nav = 0;
@@ -1201,9 +1231,9 @@
                 const pay = cap * (schedA[m] || 0);
                 if (pay > 0) {
                     sav -= pay;
-                    stocks += pay * (1 - p.phiCK * 0.375); // phí mua ~0.15%
+                    stocks += pay * (1 - p.phiCK * 0.375);
                 }
-                nav = sav + stocks * (1 - p.phiCK * 0.625); // phí+thuế bán ~0.25%
+                nav = sav + stocks * (1 - p.phiCK * 0.625);
             }
             else if (['khu_nam', 'khu_dong', 'pmh_co_san'].includes(optId)) {
                 const isPMH = (optId === 'pmh_co_san');
@@ -1234,7 +1264,7 @@
                 nav = sav + asset * (1 - p.sellCost) - remainPay;
             }
             else if (isHTLS) {
-                if (m > 0) asset *= (1 + gGoldM); // Giá bán lại không cộng 5%
+                if (m > 0) asset *= (1 + gGoldM);
                 const custSched = { 0: 0.05, 2: 0.05, 12: 0.10, 24: 0.05 };
                 const bankSched = { 2: 0.10, 12: 0.65 };
                 const payCust = htlsPrice * (custSched[m] || 0);
@@ -1243,7 +1273,6 @@
                 paidCum += payCust;
                 loan += disbBank;
 
-                // Trả lãi & gốc theo giai đoạn
                 if (m >= 25 && m <= 36 && loan > 0) {
                     const rateCapM = Math.min(rSavAnn + p.htlsSpread, p.htlsCap) / 12;
                     sav -= loan * rateCapM;
@@ -1309,10 +1338,9 @@
 
         const goldRes = results[0];
         const firstComp = results[1] || goldRes;
-        lastReportData = { p, capBil, years, endYear, results };
+        const compNamesShort = results.slice(1).map(r => r.label.replace(/^[A-Z0-9]+\.\s*/, '')).join(' & ') || 'Gửi tiết kiệm';
 
-        // Cập nhật tiêu đề
-        const titleTxt = `Cùng ${fmtNum(capBil, 2)} tỷ, ${years} năm sau: Celesta Gold đứng ở đâu so với ${firstComp.label.replace(/^[A-Z0-9]+\.\s*/, '')}?${custPrefix}`;
+        const titleTxt = `Cùng ${fmtNum(capBil, 2)} tỷ, ${years} năm sau: Celesta Gold đứng ở đâu so với ${compNamesShort}?${custPrefix}`;
         document.getElementById('printReportTitle').textContent = titleTxt;
         document.getElementById('screenReportTitle').textContent = titleTxt;
         document.getElementById('tableTitle').textContent = `1. Bảng So sánh Tài sản ròng tại mốc bán (Tháng ${p.sellM} – T12/${endYear} | Vốn ${fmtNum(capBil, 2)} tỷ)`;
@@ -1321,23 +1349,22 @@
         document.getElementById('thUpSub').textContent = `Gold +${fmtNum(p.gUp * 100, 1)}%/năm`;
         document.getElementById('thDownSub').textContent = `0% → ${fmtNum(p.gDown2 * 100, 1)}%/năm`;
 
-        // 3 Thẻ KPI
         const roiBase = ((goldRes.base - capBil) / capBil) * 100;
         const diffFirstBase = goldRes.base - firstComp.base;
         const roiDown = ((goldRes.down - capBil) / capBil) * 100;
         const diffFirstDown = goldRes.down - firstComp.down;
         const bePct = firstComp.beBase !== null ? fmtNum(firstComp.beBase * 100, 2) + '%/năm' : '—';
 
-        document.getElementById('kpiGrid').innerHTML = `
+        const kpiHtml = `
             <div class="kpi-card navy">
                 <div class="kpi-lbl">Tài sản ròng Gold Chuẩn — Cơ sở</div>
                 <div class="kpi-num">${fmtNum(goldRes.base, 2)} tỷ đồng</div>
-                <div class="kpi-sub">Lãi +${fmtNum(goldRes.base - capBil, 2)} tỷ (+${fmtNum(roiBase, 1)}%) · ${diffFirstBase >= 0 ? 'Vượt' : 'Thấp hơn'} đối chiếu ${diffFirstBase >= 0 ? '+' : ''}${fmtNum(diffFirstBase, 2)} tỷ</div>
+                <div class="kpi-sub">Lãi +${fmtNum(goldRes.base - capBil, 2)} tỷ (+${fmtNum(roiBase, 1)}%) · ${diffFirstBase >= 0 ? 'Vượt' : 'Thấp hơn'} ${firstComp.label.split('.')[0]} ${diffFirstBase >= 0 ? '+' : ''}${fmtNum(diffFirstBase, 2)} tỷ</div>
             </div>
             <div class="kpi-card cream">
                 <div class="kpi-lbl">Tài sản ròng Gold Chuẩn — Bất lợi</div>
                 <div class="kpi-num">${fmtNum(goldRes.down, 2)} tỷ đồng</div>
-                <div class="kpi-sub">Lãi ${goldRes.down >= capBil ? '+' : ''}${fmtNum(goldRes.down - capBil, 2)} tỷ (${roiDown >= 0 ? '+' : ''}${fmtNum(roiDown, 1)}%) · So đối chiếu ${diffFirstDown >= 0 ? '+' : ''}${fmtNum(diffFirstDown, 2)} tỷ</div>
+                <div class="kpi-sub">Lãi ${goldRes.down >= capBil ? '+' : ''}${fmtNum(goldRes.down - capBil, 2)} tỷ (${roiDown >= 0 ? '+' : ''}${fmtNum(roiDown, 1)}%) · So ${firstComp.label.split('.')[0]} ${diffFirstDown >= 0 ? '+' : ''}${fmtNum(diffFirstDown, 2)} tỷ</div>
             </div>
             <div class="kpi-card ice">
                 <div class="kpi-lbl">Điểm hòa vốn với ${firstComp.label.split('.')[0]}</div>
@@ -1345,8 +1372,8 @@
                 <div class="kpi-sub">Tốc độ tăng giá BĐS tối thiểu để cân bằng phương án đối chiếu</div>
             </div>
         `;
+        document.getElementById('kpiGrid').innerHTML = kpiHtml;
 
-        // Bảng so sánh 3 kịch bản
         const tbody = document.getElementById('comparisonTableBody');
         tbody.innerHTML = results.map((r, i) => {
             const rB = Math.round(((r.base - capBil) / capBil) * 100);
@@ -1368,15 +1395,10 @@
             `;
         }).join('');
 
-        // Dòng giải thích tỷ suất sinh lời tổng cộng ngay dưới bảng
-        document.getElementById('roiFootnote').textContent =
-            `Ghi chú: Con số phần trăm trong ngoặc đơn (ví dụ +${Math.round(roiBase)}%) là tỷ suất sinh lời tổng cộng (lũy kế sau ${years} năm) tính trên số vốn đầu tư ban đầu (${fmtNum(capBil, 2)} tỷ) tại thời điểm bán tất toán T12/${endYear} (đã trừ chi phí bán ${fmtNum(p.sellCost * 100, 1)}%).`;
+        const roiFootnoteText = `Ghi chú: Con số phần trăm trong ngoặc đơn (ví dụ +${Math.round(roiBase)}%) là tỷ suất sinh lời tổng cộng (lũy kế sau ${years} năm) tính trên số vốn đầu tư ban đầu (${fmtNum(capBil, 2)} tỷ) tại thời điểm bán tất toán T12/${endYear} (đã trừ chi phí bán ${fmtNum(p.sellCost * 100, 1)}%).`;
+        document.getElementById('roiFootnote').textContent = roiFootnoteText;
 
-        // Vẽ 2 biểu đồ
-        renderCharts(results, capBil, p);
-
-        // Ý chính phân tích
-        document.getElementById('keyInsightsBody').innerHTML = `
+        const insightsHtml = `
             <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
                 <li><strong>Vị thế Kịch bản Cơ sở (+${fmtNum(p.gBase * 100, 1)}%/năm):</strong> Tài sản ròng Celesta Gold Lịch Chuẩn đạt <strong>${fmtNum(goldRes.base, 2)} tỷ</strong> (+${fmtNum(roiBase, 1)}% trên vốn ${fmtNum(capBil, 2)} tỷ), ${diffFirstBase >= 0 ? 'vượt trội' : 'chênh lệch'} <strong>${diffFirstBase >= 0 ? '+' : ''}${fmtNum(diffFirstBase, 2)} tỷ</strong> so với ${firstComp.label} (${fmtNum(firstComp.base, 2)} tỷ).</li>
                 <li><strong>Nhìn thẳng Kịch bản Bất lợi:</strong> Nếu giá BĐS đi ngang ${fmtNum(p.gDown1 * 100, 0)}% trong 2 năm đầu rồi tăng ${fmtNum(p.gDown2 * 100, 0)}%/năm, tiền thuê giảm còn ${p.rentDown} tr/tháng và trống ${Math.round(p.vacDown * 100)}% trong khi lãi suất tiết kiệm ở mức cao, Gold Chuẩn đạt <strong>${fmtNum(goldRes.down, 2)} tỷ</strong> (${diffFirstDown >= 0 ? 'cao hơn' : 'thấp hơn'} ${firstComp.label} ${diffFirstDown >= 0 ? '+' : ''}${fmtNum(diffFirstDown, 2)} tỷ).</li>
@@ -1384,8 +1406,11 @@
                 <li><strong>Lưu ý chính sách HTLS (nếu có chọn):</strong> Giá trị cốt lõi của gói HTLS 3 năm là giảm vốn tự có ban đầu xuống 20% đến khi nhận nhà; kết quả Tài sản ròng thường thấp hơn nhẹ Lịch Chuẩn do giá mua +${fmtNum(p.htlsPrem * 100, 0)}% và phát sinh nghĩa vụ trả gốc + lãi thả nổi từ tháng 37.</li>
             </ul>
         `;
+        document.getElementById('keyInsightsBody').innerHTML = insightsHtml;
 
-        // Kịch bản 6 bước
+        lastReportData = { p, capBil, years, endYear, results, titleTxt, roiFootnoteText, insightsHtml, roiBase, roiDown, diffFirstBase, diffFirstDown, bePct, firstComp };
+
+        renderCharts(results, capBil, p);
         renderSalesScript(results, capBil, years, endYear, p);
 
         document.getElementById('outputSection').style.display = 'block';
@@ -1394,8 +1419,9 @@
 
     function renderCharts(results, capBil, p) {
         if (typeof Chart === 'undefined') return;
+        Chart.defaults.font.family = "'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif";
 
-        // Chart 1: Cột nhóm Tài sản ròng
+        // --- CHART 1: Cột nhóm Tài sản ròng ---
         if (chart1Instance) chart1Instance.destroy();
         const ctx1 = document.getElementById('profitChart').getContext('2d');
         const barLabelPlugin = {
@@ -1403,7 +1429,7 @@
             afterDatasetsDraw(chart) {
                 const { ctx, scales } = chart;
                 ctx.save();
-                ctx.font = 'bold 10px Segoe UI, Arial';
+                ctx.font = "700 10px 'Be Vietnam Pro', 'Segoe UI', Arial";
                 ctx.textAlign = 'center';
                 ctx.fillStyle = '#1B365D';
                 chart.data.datasets.forEach((ds, i) => {
@@ -1413,7 +1439,6 @@
                         if (v > 0) ctx.fillText(fmtNum(v, 2), bar.x, bar.y - 5);
                     });
                 });
-                // Đường vốn ban đầu
                 const yCap = scales.y.getPixelForValue(capBil);
                 ctx.beginPath();
                 ctx.setLineDash([5, 4]);
@@ -1444,51 +1469,178 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                layout: { padding: { top: 20 } },
+                animation: false,
+                layout: { padding: { top: 22 } },
                 scales: { y: { beginAtZero: true, title: { display: true, text: 'Tỷ đồng' } } },
                 plugins: { legend: { position: 'bottom' } }
             }
         });
 
-        // Chart 2: Đường Điểm hòa vốn
+        // --- CHART 2: Đường Điểm hòa vốn (Trục X tuyến tính 0..15 + Ghi chú trực tiếp lên từng dòng) ---
         if (chart2Instance) chart2Instance.destroy();
         const ctx2 = document.getElementById('breakevenChart').getContext('2d');
-        const gAxis = [0, 2, 4, 6, 8, 10, 12, 14, 15];
-        const goldCurve = gAxis.map(g => Number(simulateOption('gold_chuan', 'base', p, g / 100).navBil.toFixed(2)));
+        const gPts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+        const goldXY = gPts.map(g => ({ x: g, y: Number(simulateOption('gold_chuan', 'base', p, g / 100).navBil.toFixed(2)) }));
         const compColors = ['#9A7336', '#1E7E6C', '#6D28D9', '#0284C7'];
+        const compLines = results.slice(1, 5);
 
         const ds2 = [{
             label: 'A. Gold Lịch Chuẩn',
-            data: goldCurve,
+            data: goldXY,
             borderColor: '#1B365D',
             backgroundColor: '#1B365D',
             borderWidth: 2.6,
-            tension: 0.25,
-            pointRadius: 3
+            tension: 0.2,
+            pointRadius: 2.5
         }];
 
-        results.slice(1, 4).forEach((r, idx) => {
+        compLines.forEach((r, idx) => {
+            const c = compColors[idx % compColors.length];
+            const code = r.label.split('.')[0];
             ds2.push({
-                label: `${r.label.split('.')[0]} (Hòa vốn ${fmtNum(r.beBase * 100, 2)}%/năm)`,
-                data: gAxis.map(() => Number(r.base.toFixed(2))),
-                borderColor: compColors[idx % compColors.length],
+                label: `${code} (Hòa vốn ${fmtNum(r.beBase * 100, 2)}%/năm)`,
+                data: [{ x: 0, y: Number(r.base.toFixed(2)) }, { x: 15, y: Number(r.base.toFixed(2)) }],
+                borderColor: c,
+                backgroundColor: c,
                 borderDash: [6, 4],
                 borderWidth: 2,
                 pointRadius: 0
             });
         });
 
+        // Plugin vẽ điểm giao hòa vốn & ghi chú trực tiếp trên từng đường ngang (chống đè chữ)
+        const breakevenDirectLabelPlugin = {
+            id: 'breakevenDirectLabels',
+            afterDatasetsDraw(chart) {
+                const { ctx, scales } = chart;
+                const xScale = scales.x;
+                const yScale = scales.y;
+                ctx.save();
+
+                // Vẽ đường thẳng đứng mốc Cơ sở
+                const baseG = p.gBase * 100;
+                if (baseG >= 0 && baseG <= 15) {
+                    const xBase = xScale.getPixelForValue(baseG);
+                    ctx.beginPath();
+                    ctx.setLineDash([3, 3]);
+                    ctx.strokeStyle = '#94A3B8';
+                    ctx.lineWidth = 1.2;
+                    ctx.moveTo(xBase, yScale.top);
+                    ctx.lineTo(xBase, yScale.bottom);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#64748B';
+                    ctx.font = "600 9.5px 'Be Vietnam Pro', Arial";
+                    ctx.textAlign = 'left';
+                    ctx.fillText(`Cơ sở ${fmtNum(baseG, 0)}%`, Math.min(xBase + 4, xScale.right - 56), yScale.bottom - 6);
+                }
+
+                // Chuẩn bị danh sách nhãn để chống chồng chéo khi 2 đường (như H và G) nằm sát nhau
+                const items = compLines.map((r, idx) => {
+                    const color = compColors[idx % compColors.length];
+                    const code = r.label.split('.')[0];
+                    const beXVal = r.beBase * 100;
+                    const yPx = yScale.getPixelForValue(r.base);
+                    const xInt = (beXVal >= 0 && beXVal <= 15) ? xScale.getPixelForValue(beXVal) : null;
+                    return {
+                        code,
+                        color,
+                        beStr: fmtNum(beXVal, 2),
+                        navStr: fmtNum(r.base, 2),
+                        yPx,
+                        xInt,
+                        text: `${code}: Hòa vốn ${fmtNum(beXVal, 2)}%/năm`
+                    };
+                });
+
+                // Sắp xếp từ trên xuống dưới (yPx nhỏ -> lớn)
+                items.sort((a, b) => a.yPx - b.yPx);
+
+                const boxH = 18;
+                ctx.font = "700 10px 'Be Vietnam Pro', 'Segoe UI', Arial";
+
+                items.forEach((it, idx) => {
+                    // 1. Chấm tròn tại điểm giao cắt với đường Gold
+                    if (it.xInt !== null) {
+                        ctx.beginPath();
+                        ctx.arc(it.xInt, it.yPx, 4.5, 0, Math.PI * 2);
+                        ctx.fillStyle = it.color;
+                        ctx.fill();
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeStyle = '#FFFFFF';
+                        ctx.stroke();
+                    }
+
+                    // 2. Xác định vị trí nhãn đặt ngay trên/dưới đường ngang tương ứng
+                    // Nếu sát đường kế tiếp (chênh < 22px): đường trên đặt phía TRÊN đường, đường dưới đặt phía DƯỚI đường
+                    let placeAbove = true;
+                    if (idx > 0 && (it.yPx - items[idx - 1].yPx) < 22) {
+                        placeAbove = false;
+                    }
+                    let labelY = placeAbove ? (it.yPx - 12) : (it.yPx + 12);
+                    // Kẹp trong khung đồ thị
+                    labelY = Math.max(yScale.top + 11, Math.min(yScale.bottom - 11, labelY));
+
+                    const tw = ctx.measureText(it.text).width;
+                    const padX = 6;
+                    const boxW = tw + padX * 2;
+
+                    // Đặt gần bên phải đường ngang (hoặc bên trái nếu điểm giao nằm quá sát phải)
+                    let boxX = xScale.right - boxW - 6;
+                    if (it.xInt !== null && Math.abs(it.xInt - (boxX + boxW / 2)) < boxW / 2 + 12) {
+                        boxX = xScale.left + 8;
+                    }
+
+                    // Vẽ khung nhãn bo tròn nền trắng mờ để chữ nổi bật tuyệt đối trên đường kẻ
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+                    ctx.strokeStyle = it.color;
+                    ctx.lineWidth = 1.1;
+                    ctx.beginPath();
+                    if (ctx.roundRect) {
+                        ctx.roundRect(boxX, labelY - boxH / 2, boxW, boxH, 4);
+                    } else {
+                        ctx.rect(boxX, labelY - boxH / 2, boxW, boxH);
+                    }
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = it.color;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(it.text, boxX + padX, labelY + 0.5);
+                });
+
+                ctx.restore();
+            }
+        };
+
         chart2Instance = new Chart(ctx2, {
             type: 'line',
-            data: { labels: gAxis.map(g => g + '%'), datasets: ds2 },
+            data: { datasets: ds2 },
+            plugins: [breakevenDirectLabelPlugin],
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: false,
                 scales: {
-                    x: { title: { display: true, text: 'Tốc độ tăng giá Gold (%/năm)' } },
+                    x: {
+                        type: 'linear',
+                        min: 0,
+                        max: 15,
+                        ticks: { stepSize: 2, callback: v => v + '%' },
+                        title: { display: true, text: 'Tốc độ tăng giá Gold (%/năm)' }
+                    },
                     y: { title: { display: true, text: 'Tài sản ròng (tỷ đồng)' } }
                 },
-                plugins: { legend: { position: 'bottom' } }
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            title: items => `Tăng giá Gold: ${items[0].parsed.x}%/năm`,
+                            label: ctx => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y, 2)} tỷ`
+                        }
+                    }
+                }
             }
         });
     }
@@ -1501,7 +1653,7 @@
         const diffDown = gold.down - comp.down;
         const beStr = comp.beBase !== null ? fmtNum(comp.beBase * 100, 2) + '%/năm' : '—';
 
-        const steps = [
+        latestScriptSteps = [
             {
                 t: 'Bước 1 — Mở đầu xin phép khung (Không đoán giá, đặt cùng vốn lên bàn cân)',
                 b: `"${kh} ơi, hôm nay em không đoán giá thị trường tăng bao nhiêu hay hứa hẹn lợi nhuận. Em xin phép đặt cùng một số vốn ${fmtNum(capBil, 2)} tỷ đồng lên bàn cân công bằng đến mốc T12/${endYear}: các kênh so sánh chỉ nhận đúng số tiền và đúng ngày đóng theo lịch Celesta Gold, phần vốn chưa đến hạn đóng đều được gửi tiết kiệm hưởng lãi ở mọi phương án."`
@@ -1528,20 +1680,166 @@
             }
         ];
 
-        document.getElementById('salesScriptBody').innerHTML = steps.map(s => `
+        document.getElementById('salesScriptBody').innerHTML = latestScriptSteps.map(s => `
             <div class="script-step">
                 <h4>${s.t}</h4>
                 <p>${s.b}</p>
             </div>
         `).join('');
-        window._latestScriptText = steps.map(s => `${s.t}\n${s.b}`).join('\n\n');
+        window._latestScriptText = latestScriptSteps.map(s => `${s.t}\n${s.b}`).join('\n\n');
     }
 
     function copySalesScript() {
-        if (!window._latestScriptText) return;
+        if (!window._latestScriptText) {
+            alert('Vui lòng bấm Chạy Phân tích trước.');
+            return;
+        }
         navigator.clipboard.writeText(window._latestScriptText).then(() => {
             alert('Đã copy toàn bộ kịch bản 6 bước vào bộ nhớ tạm!');
         });
+    }
+
+    function triggerWordDownload(htmlBody, filename) {
+        const docHtml = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>${filename}</title>
+                <style>
+                    @page { size: A4 portrait; margin: 1.0cm 1.1cm; }
+                    body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #2C3E50; font-size: 9.5pt; line-height: 1.25; }
+                    h1 { font-size: 14pt; color: #1B365D; margin: 2pt 0 6pt; }
+                    h2 { font-size: 10.5pt; color: #1B365D; margin: 8pt 0 4pt; }
+                    .sub { font-size: 8.5pt; font-weight: bold; color: #9A7336; letter-spacing: 0.5pt; }
+                    .principle { background: #F4F6F9; border-left: 3pt solid #1B365D; padding: 6pt 8pt; font-size: 8.5pt; font-style: italic; color: #1B365D; margin-bottom: 8pt; }
+                    table { width: 100%; border-collapse: collapse; margin: 4pt 0; }
+                    th { background: #1B365D; color: #FFFFFF; font-size: 8.5pt; padding: 5pt; border: 1px solid #CBD5E1; text-align: center; }
+                    td { font-size: 8.5pt; padding: 4.5pt 5pt; border: 1px solid #CBD5E1; text-align: center; }
+                    td:first-child, th:first-child { text-align: left; }
+                    .kpi-table td { border: 1px solid #D1D5DB; border-top: 3pt solid #9A7336; padding: 6pt 8pt; text-align: left; width: 33.3%; }
+                    .kpi-navy { background: #1B365D; color: #FFFFFF; }
+                    .kpi-cream { background: #FAF6EE; color: #1B365D; }
+                    .kpi-ice { background: #EEF3F8; color: #1B365D; }
+                    .footnote { font-size: 8pt; font-style: italic; color: #475569; margin: 3pt 0 6pt; }
+                    .step-box { background: #F8FAFC; border-left: 3pt solid #1B365D; padding: 7pt 10pt; margin: 4pt 0 10pt; font-size: 10pt; }
+                    .disclaimer { font-size: 7.8pt; color: #64748B; font-style: italic; margin-top: 6pt; border-top: 1px solid #E2E8F0; padding-top: 4pt; }
+                </style>
+            </head>
+            <body>${htmlBody}</body>
+            </html>
+        `;
+        const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function downloadOnePageReportDoc() {
+        if (!lastReportData) {
+            alert('Vui lòng bấm "Chạy Phân tích & Xuất Báo cáo 1 Trang" trước.');
+            return;
+        }
+        const { p, capBil, endYear, results, titleTxt, roiFootnoteText, insightsHtml, roiBase, roiDown, diffFirstBase, diffFirstDown, bePct, firstComp } = lastReportData;
+        const goldRes = results[0];
+        const img1 = document.getElementById('profitChart').toDataURL('image/png', 1.0);
+        const img2 = document.getElementById('breakevenChart').toDataURL('image/png', 1.0);
+
+        const rowsHtml = results.map((r, i) => {
+            const rB = Math.round(((r.base - capBil) / capBil) * 100);
+            const rU = Math.round(((r.up - capBil) / capBil) * 100);
+            const rD = Math.round(((r.down - capBil) / capBil) * 100);
+            const diffA = r.base - goldRes.base;
+            const diffStr = i === 0 ? 'Mốc so sánh' : `${diffA >= 0 ? '+' : ''}${fmtNum(diffA, 2)} tỷ`;
+            const beStr = i === 0 ? '—' : `${fmtNum(r.beBase * 100, 2)}%/năm`;
+            return `<tr style="${i === 0 ? 'background:#FFF9EB; font-weight:bold;' : ''}">
+                <td>${r.label}</td>
+                <td>${fmtNum(r.base, 2)} tỷ (${rB >= 0 ? '+' : ''}${rB}%)</td>
+                <td>${fmtNum(r.up, 2)} tỷ (${rU >= 0 ? '+' : ''}${rU}%)</td>
+                <td>${fmtNum(r.down, 2)} tỷ (${rD >= 0 ? '+' : ''}${rD}%)</td>
+                <td>${diffStr}</td>
+                <td>${beStr}</td>
+            </tr>`;
+        }).join('');
+
+        const bodyHtml = `
+            <div class="sub">PHÂN TÍCH SO SÁNH HIỆU QUẢ ĐẦU TƯ | CELESTA GOLD (KEPPEL – PHÚ LONG – NOMURA)</div>
+            <h1>${titleTxt}</h1>
+            <div class="principle"><strong>Nguyên tắc so sánh công bằng:</strong> "Cùng 1 số tiền đầu tư như vào Gold sẽ đầu tư vào phương án khác. Mô hình sẽ tính toán Tài sản ròng tại T12/${endYear} (dự kiến), cùng một số vốn cho mọi phương án. Gửi tiết kiệm và chứng khoán hoặc dự án BĐS khác chỉ nhận đúng các khoản đóng cho Gold, vào đúng ngày đóng; phần chưa đến hạn được gửi tiết kiệm ở mọi phương án."</div>
+            <table class="kpi-table">
+                <tr>
+                    <td class="kpi-navy">
+                        <div style="font-size:7.5pt; color:#E8C784; font-weight:bold;">TÀI SẢN RÒNG GOLD — CƠ SỞ</div>
+                        <div style="font-size:13pt; font-weight:bold; margin:2pt 0;">${fmtNum(goldRes.base, 2)} tỷ đồng</div>
+                        <div style="font-size:7.8pt;">Lãi +${fmtNum(goldRes.base - capBil, 2)} tỷ (+${fmtNum(roiBase, 1)}%) · So ${firstComp.label.split('.')[0]}: ${diffFirstBase >= 0 ? '+' : ''}${fmtNum(diffFirstBase, 2)} tỷ</div>
+                    </td>
+                    <td class="kpi-cream">
+                        <div style="font-size:7.5pt; color:#9A7336; font-weight:bold;">TÀI SẢN RÒNG GOLD — BẤT LỢI</div>
+                        <div style="font-size:13pt; font-weight:bold; margin:2pt 0;">${fmtNum(goldRes.down, 2)} tỷ đồng</div>
+                        <div style="font-size:7.8pt;">Lãi ${goldRes.down >= capBil ? '+' : ''}${fmtNum(goldRes.down - capBil, 2)} tỷ (${roiDown >= 0 ? '+' : ''}${fmtNum(roiDown, 1)}%) · So ${firstComp.label.split('.')[0]}: ${diffFirstDown >= 0 ? '+' : ''}${fmtNum(diffFirstDown, 2)} tỷ</div>
+                    </td>
+                    <td class="kpi-ice">
+                        <div style="font-size:7.5pt; color:#9A7336; font-weight:bold;">ĐIỂM HÒA VỐN VỚI ${firstComp.label.split('.')[0]}</div>
+                        <div style="font-size:13pt; font-weight:bold; margin:2pt 0;">${bePct}</div>
+                        <div style="font-size:7.8pt;">Tốc độ tăng giá BĐS tối thiểu để cân bằng phương án đối chiếu</div>
+                    </td>
+                </tr>
+            </table>
+            <h2>1. Bảng So sánh Tài sản ròng tại T12/${endYear} (Vốn đầu tư ${fmtNum(capBil, 2)} tỷ đồng)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phương án đầu tư</th>
+                        <th>Cơ sở (+${fmtNum(p.gBase * 100, 1)}%/năm)</th>
+                        <th>Biên cao (+${fmtNum(p.gUp * 100, 1)}%/năm)</th>
+                        <th>Bất lợi (0% → ${fmtNum(p.gDown2 * 100, 1)}%)</th>
+                        <th>Chênh lệch vs. Gold A</th>
+                        <th>Hòa vốn Gold</th>
+                    </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="footnote">${roiFootnoteText}</div>
+            <table style="border:none; margin:4pt 0;">
+                <tr>
+                    <td style="border:none; width:50%; padding:2pt; text-align:center;"><img src="${img1}" width="320" /></td>
+                    <td style="border:none; width:50%; padding:2pt; text-align:center;"><img src="${img2}" width="320" /></td>
+                </tr>
+            </table>
+            <h2>2. Điểm cốt lõi cần lưu ý</h2>
+            <div style="font-size:8.8pt;">${insightsHtml}</div>
+            <div class="disclaimer">
+                <strong>Lưu ý tuân thủ:</strong> Giả định tính toán của Đại lý và góc nhìn cá nhân. Đây là phép tính dựa trên giả định để tham khảo, không phải dự báo hay cam kết lợi nhuận; chưa bao gồm phí bảo trì (2%), phí quản lý vận hành, phí trả nợ trước hạn và ưu đãi booking sớm 2%.
+            </div>
+        `;
+        const safeName = (p.khachHang || 'KhachHang').replace(/[^a-zA-Z0-9]/g, '_');
+        triggerWordDownload(bodyHtml, `Bao_Cao_1_Trang_Celesta_Gold_${safeName}.doc`);
+    }
+
+    function downloadSalesScriptDoc() {
+        if (!lastReportData || !latestScriptSteps.length) {
+            alert('Vui lòng bấm "Chạy Phân tích & Xuất Báo cáo 1 Trang" trước.');
+            return;
+        }
+        const { p, titleTxt } = lastReportData;
+        const stepsHtml = latestScriptSteps.map(s => `
+            <h2>${s.t}</h2>
+            <div class="step-box">${s.b.replace(/\n/g, '<br>')}</div>
+        `).join('');
+        const bodyHtml = `
+            <div class="sub">TÀI LIỆU HƯỚNG DẪN CHUYÊN VIÊN TƯ VẤN | CELESTA GOLD</div>
+            <h1>Kịch bản Trình bày 6 Bước — ${titleTxt}</h1>
+            ${stepsHtml}
+            <div class="disclaimer"><strong>Lưu ý:</strong> Giả định tính toán của Đại lý và góc nhìn cá nhân. Phép tính mang tính tham khảo, không phải cam kết lợi nhuận từ Chủ đầu tư.</div>
+        `;
+        const safeName = (p.khachHang || 'KhachHang').replace(/[^a-zA-Z0-9]/g, '_');
+        triggerWordDownload(bodyHtml, `Kich_Ban_6_Buoc_Celesta_Gold_${safeName}.doc`);
     }
 
     function exportToExcel() {
@@ -1554,6 +1852,7 @@
 
         const s1 = [
             ['BẢNG GIẢ ĐỊNH ĐẦU TƯ CELESTA GOLD', ''],
+            ['Lưu ý', 'Giả định tính toán của Đại lý và góc nhìn cá nhân.'],
             ['Nguyên tắc so sánh', 'Cùng 1 số tiền đầu tư như vào Gold sẽ đầu tư vào phương án khác; phần chưa đến hạn được gửi tiết kiệm ở mọi phương án.'],
             ['Khách hàng', p.khachHang || 'Khách hàng đầu tư'],
             ['Diện tích (m²)', p.dt],
